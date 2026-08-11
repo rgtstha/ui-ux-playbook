@@ -1,6 +1,24 @@
 # UI/UX Design — BCA 2nd Semester, Kathmandu Bernhardt College
 ## Starlight Course Site — Implementation Plan
 
+> ## ✅ BUILT — `README.md` is the accurate document
+>
+> This plan has been implemented. Keep it for the *reasoning* behind each
+> decision, but trust `README.md` for how the code actually works. Five things
+> changed once the code met reality:
+>
+> | Plan said | Reality | Why |
+> |---|---|---|
+> | Split repos (Option A) | **Option C — one private repo**, Pages via Actions | Student Pack includes Pro, so private-repo Pages is free. Note the *site* is still public — private Pages is Enterprise Cloud only, so the Worker gate still matters. |
+> | `astro-auto-import` for widgets | **Removed**; one barrel import per file | It does not inject under Astro 7's rebuilt MDX pipeline — `Checklist` came through undefined. Explicit imports cannot silently break. |
+> | `sidebar: [{ label, autogenerate }]` | `items: [{ autogenerate }]` | Starlight 0.39+ changed the shape; the old form is a hard config error. |
+> | `starlightImageZoom()` covers all images | Also wrap `<Figure>` in the plugin's `<Zoom>`, and wrap **its** `MarkdownContent` override | Its rehype pass only matches `img`/`picture`/`Image`. And a user-config override silently displaces a plugin's — which would have killed zoom site-wide. |
+> | Clear the meta description via `entry.data` | Rewrite `route.head` as well | Starlight bakes the description into `route.head` *before* middleware runs, so `entry.data` alone left the real lecture summary sitting in `<meta name="description">`. |
+>
+> Also worth knowing: `markdown.remarkPlugins` is deprecated in Astro 7 (Satteri
+> is the new default processor) but **still runs** — verified with a probe, since
+> the entire lock depends on it.
+
 **Target:** a dark, Figma-flavoured Starlight site hosting lecture theory, slides and step-by-step Figma tutorials, deployed to GitHub Pages on a custom domain, gated behind a Cloudflare Worker Basic Auth prompt, with per-page progressive content locking.
 
 ---
