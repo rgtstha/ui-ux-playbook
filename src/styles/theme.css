@@ -14,10 +14,14 @@
 	--kbc-orange: #ff7262;
 
 	/* --- Figma-desktop dark canvas ramp --- */
-	--kbc-bg-0: #141414; /* page canvas  */
-	--kbc-bg-1: #1e1e1e; /* panels       */
-	--kbc-bg-2: #2c2c2c; /* raised cards */
-	--kbc-bg-3: #383838; /* hover        */
+	--kbc-bg-0: #141414;
+	/* page canvas  */
+	--kbc-bg-1: #1e1e1e;
+	/* panels       */
+	--kbc-bg-2: #2c2c2c;
+	/* raised cards */
+	--kbc-bg-3: #383838;
+	/* hover        */
 	--kbc-line: #444444;
 	--kbc-text: #e6e6e6;
 	--kbc-text-dim: #9b9b9b;
@@ -121,7 +125,8 @@ samp {
 	--kbc-line: #d8d8dd;
 	--kbc-text: #1a1a1a;
 	--kbc-text-dim: #5a5a63;
-	--kbc-accent: #7b2ff7; /* darkened for contrast on white */
+	--kbc-accent: #7b2ff7;
+	/* darkened for contrast on white */
 
 	--sl-color-white: #1a1a1a;
 	--sl-color-gray-1: #2a2a2a;
@@ -152,7 +157,76 @@ samp {
 	--sl-nav-height: 3.75rem;
 }
 
+/* ============================================================================
+   RIGHT SIDEBAR ("On this page") — narrower than Starlight's default.
+   ----------------------------------------------------------------------------
+   Starlight sizes BOTH sidebars from --sl-sidebar-width (18.75rem), so the ToC
+   gets its own token here. Change --kbc-toc-width and nothing else; the rules
+   below re-derive every measurement Starlight ties to that width.
+
+   THE CENTRING TRAP: Starlight centres the content column in whatever is left
+   over — gap = (available - content - toc) / 2 — so naively shrinking the ToC
+   hands half the reclaimed space to the LEFT gap and shoves the content right.
+   The fix is to hold (content slot + toc) constant at Starlight's original
+   45 + 18.75 = 63.75rem. The leftover never changes, so neither does the gap:
+   the content column absorbs exactly what the ToC gives up, in place.
+
+   Scoped to 72rem — the breakpoint where the ToC becomes a column at all.
+   Below it, Starlight's mobile ToC is untouched.
+   ========================================================================== */
+:root {
+	/* The only two dials here. */
+	--kbc-toc-width: 12rem;
+	--kbc-measure-max: 50rem;
+	/* cap, so prose doesn't run to 53.75rem */
+}
+
+@media (min-width: 72rem) {
+	:root[data-has-sidebar][data-has-toc] {
+		/* The slot the layout reserves for content — deliberately NOT the same
+		   thing as the visible measure below. Slot + ToC is pinned to 63.75rem,
+		   which is the whole trick: it is what keeps the left gap fixed. */
+		--sl-content-width: calc(45rem + 18.75rem - var(--kbc-toc-width));
+
+		/* Whatever the slot won that the measure cap won't spend. */
+		--kbc-content-slack: max(0rem, var(--sl-content-width) - var(--kbc-measure-max));
+	}
+
+	:root[data-has-toc] {
+		--__toc-width: var(--kbc-toc-width);
+	}
+
+	.right-sidebar-container {
+		width: max(var(--kbc-toc-width),
+				calc(var(--kbc-toc-width) + (100% - var(--sl-content-width) - var(--kbc-toc-width)) / 2));
+	}
+
+	[data-has-sidebar][data-has-toc] .main-pane {
+		width: min(calc(100% - var(--kbc-toc-width)),
+				calc(var(--sl-content-width) + (100% - var(--sl-content-width) - var(--kbc-toc-width)) / 2));
+
+		/* Starlight right-aligns the content in its slot (`auto 0`). Spending the
+		   slack as a right margin instead keeps the LEFT edge where it was and
+		   pools the remainder between the content and the ToC rule. */
+		--sl-content-margin-inline: auto var(--kbc-content-slack);
+	}
+
+	/* Cap the readable measure. Falls back to the slot when the slot is the
+	   smaller of the two, i.e. whenever --kbc-toc-width >= 13.75rem. */
+	[data-has-sidebar][data-has-toc] .content-panel .sl-container {
+		max-width: min(var(--sl-content-width), var(--kbc-measure-max));
+	}
+
+	/* Starlight caps this with a magic-number formula off --sl-sidebar-width;
+	   the column is already the constraint, so just fill it. */
+	.right-sidebar-panel .sl-container {
+		width: calc(var(--kbc-toc-width));
+		max-width: 100%;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+
 	*,
 	*::before,
 	*::after {
