@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="Inter, system-ui, sans-serif">
+<rect width="1200" height="750" fill="#2c2c2c"/>
+  <rect x="300" y="250" width="600" height="150" rx="14" fill="#ffffff"/>
+  <circle cx="380" cy="325" r="42" fill="#a259ff"/>
+  <text x="380" y="336" fill="#fff" font-size="30" font-weight="700" text-anchor="middle">RS</text>
+  <text x="450" y="315" fill="#111" font-size="26" font-weight="700">Ranjit Shrestha Adhikari Bh</text>
+       <rect x="880" y="288" width="60" height="36" fill="#f24e1e" opacity="0.25"/>
+       <text x="450" y="352" fill="#666" font-size="19">Course Instructor</text>
+       <text x="450" y="392" fill="#f24e1e" font-size="16">text overflows the fixed frame</text>
+  <text x="1176" y="728" fill="#666" font-size="18" text-anchor="end">manual positioning</text></svg>

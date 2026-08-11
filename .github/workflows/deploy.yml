@@ -1,0 +1,65 @@
+name: Build & deploy
+
+# Publishes to GitHub Pages from a PRIVATE repository.
+# That requires GitHub Pro / Team — included with the GitHub Student Developer Pack.
+#
+# Repo → Settings → Pages → Source: **GitHub Actions** (not "Deploy from a branch").
+#
+# NOTE: a private repo keeps the *source* private. The published site is still
+# public — access control for Pages is Enterprise Cloud only. The Cloudflare
+# Worker in ./worker is what actually gates student access.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; don't cancel one mid-flight.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npx astro check
+
+      # `npm run build` = astro build + the locked-content leak audit.
+      # The audit exits non-zero if any locked lecture's text reaches dist/,
+      # which fails the job instead of publishing a lecture early.
+      - name: Build (includes locked-content leak audit)
+        run: npm run build
+        env:
+          # Belt and braces: never allow the instructor preview flag in CI.
+          PREVIEW_LOCKED: ''
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

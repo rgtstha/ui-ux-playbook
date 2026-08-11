@@ -1,0 +1,228 @@
+---
+/**
+ * Pre-flight submission checklist with a live completion bar.
+ *
+ *   <Checklist id="assignment-02" items={[
+ *     'All frames renamed (no "Frame 27")',
+ *     'Text contrast passes WCAG AA (4.5:1)',
+ *   ]} />
+ *
+ * `id` must be unique per assignment and stable — it keys the localStorage
+ * entry that preserves ticks between visits, which matters because students
+ * work through these over several days.
+ */
+interface Props {
+	/** Stable, unique slug. Used for both element ids and persistence. */
+	id: string;
+	items: string[];
+	title?: string;
+}
+
+const { id, items, title = 'Before you submit' } = Astro.props;
+---
+
+<kbc-checklist class="kbc-check" data-id={id} data-level="low">
+	<header class="kbc-check__head">
+		<h3>{title}</h3>
+		<output class="kbc-check__pct" for={`${id}-list`}>0% ready</output>
+	</header>
+
+	<div
+		class="kbc-check__track"
+		role="progressbar"
+		aria-valuemin="0"
+		aria-valuemax="100"
+		aria-valuenow="0"
+		aria-label="Checklist completion"
+	>
+		<div class="kbc-check__fill"></div>
+	</div>
+
+	<ul class="kbc-check__list" id={`${id}-list`}>
+		{
+			items.map((item, i) => (
+				<li class="kbc-check__item">
+					<input type="checkbox" id={`${id}-${i}`} data-i={i} />
+					<label for={`${id}-${i}`}>{item}</label>
+				</li>
+			))
+		}
+	</ul>
+
+	<p class="kbc-check__done" hidden>Ready to submit ✓</p>
+</kbc-checklist>
+
+<script>
+	class KbcChecklist extends HTMLElement {
+		connectedCallback() {
+			const id = this.dataset.id;
+			if (!id) return;
+
+			const key = `kbc-check:${id}`;
+			const boxes = Array.from(this.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+			const fill = this.querySelector<HTMLElement>('.kbc-check__fill');
+			const track = this.querySelector<HTMLElement>('.kbc-check__track');
+			const pct = this.querySelector<HTMLElement>('.kbc-check__pct');
+			const done = this.querySelector<HTMLElement>('.kbc-check__done');
+			if (!boxes.length) return;
+
+			const read = (): boolean[] => {
+				try {
+					const raw = JSON.parse(localStorage.getItem(key) || '[]');
+					return Array.isArray(raw) ? raw : [];
+				} catch {
+					return [];
+				}
+			};
+
+			const write = (state: boolean[]) => {
+				try {
+					localStorage.setItem(key, JSON.stringify(state));
+				} catch {
+					/* private mode — ticks just won't persist */
+				}
+			};
+
+			const render = () => {
+				const checked = boxes.filter((b) => b.checked).length;
+				const percent = Math.round((checked / boxes.length) * 100);
+
+				if (fill) fill.style.width = `${percent}%`;
+				if (track) track.setAttribute('aria-valuenow', String(percent));
+				if (pct) pct.textContent = `${percent}% ready`;
+				if (done) done.hidden = percent !== 100;
+
+				this.dataset.level =
+					percent === 100 ? 'done' : percent >= 67 ? 'high' : percent >= 34 ? 'mid' : 'low';
+			};
+
+			// Restore previous ticks.
+			const saved = read();
+			boxes.forEach((box, i) => {
+				if (saved[i]) box.checked = true;
+			});
+
+			this.addEventListener('change', () => {
+				write(boxes.map((b) => b.checked));
+				render();
+			});
+
+			render();
+		}
+	}
+
+	if (!customElements.get('kbc-checklist')) customElements.define('kbc-checklist', KbcChecklist);
+</script>
+
+<style>
+	.kbc-check {
+		display: block;
+		margin: 1.75rem 0;
+		padding: 1.1rem 1.15rem;
+		border: 1px solid var(--kbc-line);
+		border-radius: var(--kbc-radius-lg);
+		background: var(--kbc-bg-1);
+	}
+
+	.kbc-check__head {
+		display: flex;
+		gap: 0.75rem;
+		align-items: baseline;
+		justify-content: space-between;
+	}
+	.kbc-check__head h3 {
+		margin: 0;
+		font-size: 0.98rem;
+		color: var(--sl-color-white);
+	}
+
+	.kbc-check__pct {
+		font-size: 0.82rem;
+		font-weight: 650;
+		font-variant-numeric: tabular-nums;
+		color: var(--kbc-text-dim);
+		transition: color 0.2s var(--kbc-ease);
+	}
+
+	.kbc-check__track {
+		height: 6px;
+		margin: 0.7rem 0 1rem;
+		border-radius: 999px;
+		background: var(--kbc-bg-3);
+		overflow: hidden;
+	}
+
+	.kbc-check__fill {
+		width: 0%;
+		height: 100%;
+		border-radius: inherit;
+		background: var(--kbc-red);
+		transition:
+			width 0.3s var(--kbc-ease),
+			background 0.3s var(--kbc-ease);
+	}
+
+	.kbc-check[data-level='mid'] .kbc-check__fill {
+		background: var(--kbc-orange);
+	}
+	.kbc-check[data-level='high'] .kbc-check__fill {
+		background: color-mix(in oklab, var(--kbc-green) 75%, var(--kbc-orange));
+	}
+	.kbc-check[data-level='done'] .kbc-check__fill {
+		background: var(--kbc-green);
+		box-shadow: 0 0 12px color-mix(in oklab, var(--kbc-green) 55%, transparent);
+	}
+	.kbc-check[data-level='done'] .kbc-check__pct {
+		color: var(--kbc-green);
+	}
+
+	.kbc-check__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.1rem;
+	}
+
+	.kbc-check__item {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+		padding: 0.4rem 0.5rem;
+		border-radius: var(--kbc-radius);
+		transition: background 0.15s var(--kbc-ease);
+	}
+	.kbc-check__item:hover {
+		background: var(--kbc-bg-2);
+	}
+
+	.kbc-check__item input {
+		flex: none;
+		width: 1.05rem;
+		height: 1.05rem;
+		margin-top: 0.18rem;
+		accent-color: var(--kbc-green);
+		cursor: pointer;
+	}
+
+	.kbc-check__item label {
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--kbc-text);
+		cursor: pointer;
+	}
+	.kbc-check__item input:checked + label {
+		color: var(--kbc-text-dim);
+		text-decoration: line-through;
+		text-decoration-color: color-mix(in oklab, var(--kbc-green) 70%, transparent);
+	}
+
+	.kbc-check__done {
+		margin: 0.9rem 0 0;
+		padding-top: 0.8rem;
+		border-top: 1px solid var(--kbc-line);
+		color: var(--kbc-green);
+		font-weight: 650;
+		font-size: 0.9rem;
+	}
+</style>

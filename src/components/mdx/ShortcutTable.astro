@@ -1,0 +1,182 @@
+---
+/**
+ * A reference table of shortcuts, with the macOS ⇄ Windows toggle.
+ *
+ *   <ShortcutTable title="Auto Layout" rows={[
+ *     { action: 'Add Auto Layout',    mac: '⇧ A',     win: 'Shift A' },
+ *     { action: 'Remove Auto Layout', mac: '⇧ ⌥ A',   win: 'Shift Alt A' },
+ *   ]} />
+ *
+ * The toggle writes <html data-os>, so it switches every <Shortcut> on the
+ * page at the same time — including ones outside this table.
+ */
+interface Row {
+	action: string;
+	mac: string;
+	win: string;
+}
+
+interface Props {
+	rows: Row[];
+	title?: string;
+}
+
+const { rows, title = 'Keyboard shortcuts' } = Astro.props;
+const keys = (value: string) => value.trim().split(/\s+/);
+---
+
+<kbc-shortcuts class="kbc-scs">
+	<header class="kbc-scs__head">
+		<h3>{title}</h3>
+		<div class="kbc-scs__toggle" role="group" aria-label="Show shortcuts for">
+			<button type="button" class="kbc-scs__btn" data-os="mac" aria-pressed="false">macOS</button>
+			<button type="button" class="kbc-scs__btn" data-os="win" aria-pressed="false">Windows</button>
+		</div>
+	</header>
+
+	<table class="kbc-scs__table">
+		<tbody>
+			{
+				rows.map((row) => (
+					<tr>
+						<th scope="row">{row.action}</th>
+						<td>
+							<span class="kbc-sc__mac">
+								{keys(row.mac).map((key, i) => (
+									<Fragment>
+										{i > 0 && <span class="kbc-sc__plus">+</span>}
+										<kbd>{key}</kbd>
+									</Fragment>
+								))}
+							</span>
+							<span class="kbc-sc__win">
+								{keys(row.win).map((key, i) => (
+									<Fragment>
+										{i > 0 && <span class="kbc-sc__plus">+</span>}
+										<kbd>{key}</kbd>
+									</Fragment>
+								))}
+							</span>
+						</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</kbc-shortcuts>
+
+<script>
+	function syncToggles() {
+		const os = document.documentElement.dataset.os === 'mac' ? 'mac' : 'win';
+		document.querySelectorAll<HTMLButtonElement>('.kbc-scs__btn').forEach((button) => {
+			button.setAttribute('aria-pressed', String(button.dataset.os === os));
+		});
+	}
+
+	class KbcShortcuts extends HTMLElement {
+		connectedCallback() {
+			this.addEventListener('click', (event) => {
+				const target = event.target as HTMLElement | null;
+				const button = target?.closest<HTMLButtonElement>('.kbc-scs__btn');
+				if (!button) return;
+
+				const os = button.dataset.os === 'mac' ? 'mac' : 'win';
+				document.documentElement.dataset.os = os;
+				try {
+					localStorage.setItem('kbc-os', os);
+				} catch {
+					/* private mode — the switch still works for this page view */
+				}
+				syncToggles();
+			});
+
+			syncToggles();
+		}
+	}
+
+	if (!customElements.get('kbc-shortcuts')) customElements.define('kbc-shortcuts', KbcShortcuts);
+</script>
+
+<style>
+	.kbc-scs {
+		display: block;
+		margin: 1.75rem 0;
+		border: 1px solid var(--kbc-line);
+		border-radius: var(--kbc-radius-lg);
+		background: var(--kbc-bg-1);
+		overflow: hidden;
+	}
+
+	.kbc-scs__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.85rem 1rem;
+		border-bottom: 1px solid var(--kbc-line);
+	}
+	.kbc-scs__head h3 {
+		margin: 0;
+		font-size: 0.98rem;
+		color: var(--sl-color-white);
+	}
+
+	.kbc-scs__toggle {
+		display: inline-flex;
+		padding: 2px;
+		border: 1px solid var(--kbc-line);
+		border-radius: 999px;
+		background: var(--kbc-bg-0);
+	}
+
+	.kbc-scs__btn {
+		padding: 0.3rem 0.8rem;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		color: var(--kbc-text-dim);
+		font: inherit;
+		font-size: 0.8rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition:
+			background 0.15s var(--kbc-ease),
+			color 0.15s var(--kbc-ease);
+	}
+	.kbc-scs__btn[aria-pressed='true'] {
+		background: var(--kbc-accent);
+		color: #fff;
+	}
+	.kbc-scs__btn:focus-visible {
+		outline: 2px solid var(--kbc-accent);
+		outline-offset: 2px;
+	}
+
+	.kbc-scs__table {
+		width: 100%;
+		margin: 0;
+		border-collapse: collapse;
+		font-size: 0.9rem;
+	}
+	.kbc-scs__table tr + tr {
+		border-top: 1px solid var(--kbc-line);
+	}
+	.kbc-scs__table th {
+		padding: 0.6rem 1rem;
+		text-align: start;
+		font-weight: 500;
+		color: var(--kbc-text);
+	}
+	.kbc-scs__table td {
+		padding: 0.6rem 1rem;
+		text-align: end;
+		white-space: nowrap;
+	}
+
+	.kbc-sc__plus {
+		color: var(--kbc-text-dim);
+		font-size: 0.78em;
+		margin-inline: 0.12rem;
+	}
+</style>

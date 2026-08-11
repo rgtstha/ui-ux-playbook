@@ -1,0 +1,163 @@
+/* ============================================================================
+   KBC UI/UX — MASTER PALETTE
+   ----------------------------------------------------------------------------
+   Every colour on this site resolves from the block below. To re-skin the
+   whole thing, edit these ~20 lines and nothing else.
+   ========================================================================== */
+
+:root {
+	/* --- Figma brand accents --- */
+	--kbc-purple: #a259ff;
+	--kbc-blue: #1abcfe;
+	--kbc-green: #0acf83;
+	--kbc-red: #f24e1e;
+	--kbc-orange: #ff7262;
+
+	/* --- Figma-desktop dark canvas ramp --- */
+	--kbc-bg-0: #141414; /* page canvas  */
+	--kbc-bg-1: #1e1e1e; /* panels       */
+	--kbc-bg-2: #2c2c2c; /* raised cards */
+	--kbc-bg-3: #383838; /* hover        */
+	--kbc-line: #444444;
+	--kbc-text: #e6e6e6;
+	--kbc-text-dim: #9b9b9b;
+
+	/* --- Semantic roles --- */
+	--kbc-accent: var(--kbc-purple);
+	--kbc-ok: var(--kbc-green);
+	--kbc-warn: var(--kbc-orange);
+	--kbc-err: var(--kbc-red);
+
+	/* --- Shape & motion --- */
+	--kbc-radius: 10px;
+	--kbc-radius-lg: 16px;
+	--kbc-ease: cubic-bezier(0.2, 0, 0, 1);
+
+	--kbc-font: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================================================
+   TYPOGRAPHY — Inter everywhere, per spec.
+   ========================================================================== */
+:root {
+	--sl-font: var(--kbc-font);
+
+	/* NOTE: Inter is proportional, so code blocks will not column-align.
+	   If that starts to bother you, this single line is the whole fix:
+	   --sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; */
+	--sl-font-mono: var(--kbc-font);
+}
+
+/* Tabular figures + slashed zero claw back some legibility for code in Inter. */
+code,
+pre,
+kbd,
+samp {
+	font-variant-numeric: tabular-nums slashed-zero;
+	font-feature-settings: 'tnum' 1, 'zero' 1, 'cv05' 1;
+}
+
+/* ============================================================================
+   DARK THEME (default) — map the palette onto Starlight's tokens.
+   ========================================================================== */
+:root {
+	--sl-color-accent-low: color-mix(in oklab, var(--kbc-accent) 22%, black);
+	--sl-color-accent: var(--kbc-accent);
+	--sl-color-accent-high: color-mix(in oklab, var(--kbc-accent) 55%, white);
+
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: var(--kbc-text);
+	--sl-color-gray-2: #c9c9c9;
+	--sl-color-gray-3: var(--kbc-text-dim);
+	--sl-color-gray-4: #6b6b6b;
+	--sl-color-gray-5: var(--kbc-bg-3);
+	--sl-color-gray-6: var(--kbc-bg-2);
+	--sl-color-gray-7: #232323;
+	--sl-color-black: var(--kbc-bg-0);
+
+	--sl-color-bg: var(--kbc-bg-0);
+	--sl-color-bg-nav: var(--kbc-bg-1);
+	--sl-color-bg-sidebar: var(--kbc-bg-1);
+	--sl-color-bg-inline-code: var(--kbc-bg-2);
+	--sl-color-bg-accent: var(--kbc-accent);
+
+	--sl-color-hairline: var(--kbc-line);
+	--sl-color-hairline-light: var(--kbc-line);
+	--sl-color-hairline-shade: var(--kbc-bg-2);
+
+	--sl-color-text: var(--kbc-text);
+	--sl-color-text-accent: var(--kbc-accent);
+	--sl-color-text-invert: var(--kbc-bg-0);
+
+	--sl-color-green: var(--kbc-green);
+	--sl-color-green-low: color-mix(in oklab, var(--kbc-green) 25%, black);
+	--sl-color-green-high: color-mix(in oklab, var(--kbc-green) 60%, white);
+	--sl-color-orange: var(--kbc-orange);
+	--sl-color-orange-low: color-mix(in oklab, var(--kbc-orange) 25%, black);
+	--sl-color-orange-high: color-mix(in oklab, var(--kbc-orange) 60%, white);
+	--sl-color-red: var(--kbc-red);
+	--sl-color-red-low: color-mix(in oklab, var(--kbc-red) 25%, black);
+	--sl-color-red-high: color-mix(in oklab, var(--kbc-red) 60%, white);
+	--sl-color-blue: var(--kbc-blue);
+	--sl-color-blue-low: color-mix(in oklab, var(--kbc-blue) 25%, black);
+	--sl-color-blue-high: color-mix(in oklab, var(--kbc-blue) 60%, white);
+	--sl-color-purple: var(--kbc-purple);
+	--sl-color-purple-low: color-mix(in oklab, var(--kbc-purple) 25%, black);
+	--sl-color-purple-high: color-mix(in oklab, var(--kbc-purple) 60%, white);
+
+	--sl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+	--sl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
+	--sl-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+/* ============================================================================
+   LIGHT THEME (secondary) — Starlight sets :root[data-theme='light'].
+   ========================================================================== */
+:root[data-theme='light'] {
+	--kbc-bg-0: #ffffff;
+	--kbc-bg-1: #f7f7f8;
+	--kbc-bg-2: #eeeef0;
+	--kbc-bg-3: #e2e2e6;
+	--kbc-line: #d8d8dd;
+	--kbc-text: #1a1a1a;
+	--kbc-text-dim: #5a5a63;
+	--kbc-accent: #7b2ff7; /* darkened for contrast on white */
+
+	--sl-color-white: #1a1a1a;
+	--sl-color-gray-1: #2a2a2a;
+	--sl-color-gray-2: #3d3d3d;
+	--sl-color-gray-3: var(--kbc-text-dim);
+	--sl-color-gray-4: #8b8b93;
+	--sl-color-gray-5: var(--kbc-bg-3);
+	--sl-color-gray-6: var(--kbc-bg-2);
+	--sl-color-gray-7: #fafafa;
+	--sl-color-black: #ffffff;
+
+	--sl-color-bg: var(--kbc-bg-0);
+	--sl-color-bg-nav: var(--kbc-bg-1);
+	--sl-color-bg-sidebar: var(--kbc-bg-1);
+	--sl-color-bg-inline-code: var(--kbc-bg-2);
+
+	--sl-color-text: var(--kbc-text);
+	--sl-color-text-invert: #ffffff;
+
+	--sl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+	--sl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
+	--sl-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.12);
+}
+
+/* Slightly tighter, more "app-like" rhythm than Starlight's default. */
+:root {
+	--sl-text-h1: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+	--sl-nav-height: 3.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

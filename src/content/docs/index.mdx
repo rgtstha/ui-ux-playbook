@@ -1,0 +1,79 @@
+---
+title: UI/UX Design
+description: Lecture notes, slides and step-by-step Figma tutorials for BCA 2nd Semester at Kathmandu Bernhardt College.
+template: splash
+editUrl: false
+lastUpdated: false
+hero:
+  tagline: Design thinking, interface craft and hands-on Figma — BCA 2nd Semester, Kathmandu Bernhardt College.
+  actions:
+    - text: Go to current lecture
+      link: /theory/01-what-is-ui-ux/
+      icon: right-arrow
+      variant: primary
+    - text: Start Figma tutorials
+      link: /figma/01-interface-tour/
+      icon: rocket
+      variant: secondary
+    - text: Download syllabus
+      link: /downloads/kbc-bca-uiux-syllabus.pdf
+      icon: document
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+
+<div class="kbc-eyebrow">Kathmandu Bernhardt College · BCA 2nd Semester</div>
+
+## What this course covers
+
+Four strands, running in parallel across the semester. Theory lectures build the
+vocabulary; Figma tutorials turn it into something you can ship.
+
+<CardGrid stagger>
+	<Card title="Design Foundations" icon="pencil">
+		Colour, typography, grids, spacing, visual hierarchy and the Gestalt principles that
+		explain why some screens feel effortless.
+	</Card>
+	<Card title="Figma, Hands-On" icon="puzzle">
+		Frames, Auto Layout, components and variants — the parts of the tool you will
+		actually use every day.
+	</Card>
+	<Card title="UX Process" icon="approve-check">
+		Research, personas, information architecture, wireframes and usability testing.
+	</Card>
+	<Card title="Prototyping & Handoff" icon="rocket">
+		Interactions, Smart Animate, and preparing files a developer can build from.
+	</Card>
+</CardGrid>
+
+## Start here
+
+<CardGrid>
+	<LinkCard
+		title="Course overview"
+		href="/start/overview/"
+		description="How the semester runs, what's assessed, and what you need before week 1."
+	/>
+	<LinkCard
+		title="Syllabus & assessment"
+		href="/start/syllabus/"
+		description="Unit breakdown, marks distribution and the assignment calendar."
+	/>
+	<LinkCard
+		title="Software setup"
+		href="/start/setup/"
+		description="Get Figma running with your student account in about ten minutes."
+	/>
+	<LinkCard
+		title="Figma interface tour"
+		href="/figma/01-interface-tour/"
+		description="The first practical session — every panel, explained."
+	/>
+</CardGrid>
+
+<Aside type="note" title="Why some pages show a 🔒">
+	Lecture notes unlock automatically right after we cover them in class. You will see
+	every topic listed in the sidebar from day one so you know where the course is going —
+	the notes themselves appear as we get to them.
+</Aside>

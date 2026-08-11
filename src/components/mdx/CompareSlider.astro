@@ -1,0 +1,217 @@
+---
+/**
+ * Before/after comparison slider.
+ *
+ *   <CompareSlider
+ *     before="/media/compare/manual-align.png"  beforeLabel="Manual alignment"
+ *     after="/media/compare/auto-layout.png"    afterLabel="Auto Layout"
+ *     alt="The same card laid out by hand versus with Auto Layout" />
+ *
+ * The drag control is a real <input type="range">, deliberately: that buys
+ * keyboard (←/→), touch and screen-reader support for free, which a
+ * mousedown/mousemove implementation would not.
+ */
+interface Props {
+	before: string | ImageMetadata;
+	after: string | ImageMetadata;
+	beforeLabel?: string;
+	afterLabel?: string;
+	/** Describes what the pair shows — used as the accessible name. */
+	alt: string;
+	caption?: string;
+	/** e.g. "16 / 9". Defaults to the intrinsic ratio of the `before` image. */
+	ratio?: string;
+}
+
+const {
+	before,
+	after,
+	beforeLabel = 'Before',
+	afterLabel = 'After',
+	alt,
+	caption,
+	ratio,
+} = Astro.props;
+
+const src = (v: string | ImageMetadata) => (typeof v === 'string' ? v : v.src);
+const dims = (v: string | ImageMetadata) =>
+	typeof v === 'string' ? {} : { width: v.width, height: v.height };
+
+const beforeDims = dims(before);
+const autoRatio =
+	ratio ??
+	(beforeDims.width && beforeDims.height ? `${beforeDims.width} / ${beforeDims.height}` : '16 / 10');
+---
+
+<kbc-compare class="kbc-compare" style={`--pos:50%; --ratio:${autoRatio}`}>
+	<div class="kbc-compare__stage">
+		<img class="kbc-compare__img" src={src(before)} alt={`${alt} — ${beforeLabel}`} {...beforeDims} />
+		<img
+			class="kbc-compare__img kbc-compare__img--after"
+			src={src(after)}
+			alt=""
+			aria-hidden="true"
+			{...dims(after)}
+		/>
+
+		<span class="kbc-compare__tag kbc-compare__tag--before">{beforeLabel}</span>
+		<span class="kbc-compare__tag kbc-compare__tag--after">{afterLabel}</span>
+
+		<div class="kbc-compare__divider" aria-hidden="true">
+			<span class="kbc-compare__handle">⇄</span>
+		</div>
+
+		<input
+			class="kbc-compare__range"
+			type="range"
+			min="0"
+			max="100"
+			step="0.1"
+			value="50"
+			aria-label={`Reveal ${afterLabel} over ${beforeLabel}: ${alt}`}
+		/>
+	</div>
+
+	{caption && <p class="kbc-compare__caption">{caption}</p>}
+</kbc-compare>
+
+<script>
+	class KbcCompare extends HTMLElement {
+		connectedCallback() {
+			const range = this.querySelector<HTMLInputElement>('.kbc-compare__range');
+			if (!range) return;
+
+			const apply = () => {
+				this.style.setProperty('--pos', `${range.value}%`);
+				range.setAttribute('aria-valuetext', `${Math.round(Number(range.value))}% revealed`);
+			};
+
+			range.addEventListener('input', apply);
+			apply();
+		}
+	}
+
+	if (!customElements.get('kbc-compare')) customElements.define('kbc-compare', KbcCompare);
+</script>
+
+<style>
+	.kbc-compare {
+		display: block;
+		margin: 1.75rem 0;
+	}
+
+	.kbc-compare__stage {
+		position: relative;
+		aspect-ratio: var(--ratio);
+		overflow: hidden;
+		border: 1px solid var(--kbc-line);
+		border-radius: var(--kbc-radius);
+		background: var(--kbc-bg-1);
+		user-select: none;
+		touch-action: pan-y;
+	}
+
+	.kbc-compare__img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	/* Left of the divider = before, right = after. */
+	.kbc-compare__img--after {
+		clip-path: inset(0 0 0 var(--pos));
+	}
+
+	.kbc-compare__divider {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--pos);
+		width: 2px;
+		margin-left: -1px;
+		background: var(--kbc-accent);
+		box-shadow: 0 0 0 1px color-mix(in oklab, var(--kbc-bg-0) 55%, transparent);
+		pointer-events: none;
+	}
+
+	.kbc-compare__handle {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		translate: -50% -50%;
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		border-radius: 50%;
+		background: var(--kbc-accent);
+		color: #fff;
+		font-size: 0.95rem;
+		font-weight: 700;
+		box-shadow: var(--sl-shadow-md);
+	}
+
+	.kbc-compare__range {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: ew-resize;
+		appearance: none;
+		background: transparent;
+	}
+	.kbc-compare__range::-webkit-slider-thumb {
+		appearance: none;
+		width: 3rem;
+		height: 100%;
+	}
+	.kbc-compare__range::-moz-range-thumb {
+		width: 3rem;
+		height: 100%;
+		border: 0;
+		background: transparent;
+	}
+	/* Keyboard users need to see where focus is. */
+	.kbc-compare__range:focus-visible {
+		outline: 2px solid var(--kbc-accent);
+		outline-offset: 3px;
+		border-radius: var(--kbc-radius);
+	}
+
+	.kbc-compare__tag {
+		position: absolute;
+		top: 0.6rem;
+		z-index: 2;
+		padding: 0.25rem 0.6rem;
+		border-radius: 999px;
+		background: color-mix(in oklab, var(--kbc-bg-0) 78%, transparent);
+		backdrop-filter: blur(6px);
+		color: var(--kbc-text);
+		font-size: 0.74rem;
+		font-weight: 650;
+		letter-spacing: 0.01em;
+		pointer-events: none;
+	}
+	.kbc-compare__tag--before {
+		left: 0.6rem;
+		border: 1px solid color-mix(in oklab, var(--kbc-red) 55%, transparent);
+	}
+	.kbc-compare__tag--after {
+		right: 0.6rem;
+		border: 1px solid color-mix(in oklab, var(--kbc-green) 55%, transparent);
+	}
+
+	.kbc-compare__caption {
+		margin: 0.55rem 0 0;
+		padding-inline-start: 0.7rem;
+		border-inline-start: 2px solid var(--kbc-accent);
+		color: var(--kbc-text-dim);
+		font-size: 0.87rem;
+		line-height: 1.55;
+	}
+</style>

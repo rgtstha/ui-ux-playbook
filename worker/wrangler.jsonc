@@ -1,0 +1,25 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "kbc-uiux-gate",
+	"main": "src/worker.js",
+	"compatibility_date": "2026-08-01",
+
+	// ⚠️ CHANGE BOTH to your real domain, then run `npx wrangler deploy`.
+	// `zone_name` is the root zone in your Cloudflare account; `pattern` is the
+	// hostname the site is served from. The DNS record for `pattern` must be
+	// Proxied (orange cloud) or this route will never fire.
+	"routes": [
+		{
+			"pattern": "uiux.kbc.edu.np/*",
+			"zone_name": "kbc.edu.np"
+		}
+	],
+
+	// Secrets are NOT set here — they would end up in git.
+	// Set them once with:
+	//   npx wrangler secret put KBC_USER
+	//   npx wrangler secret put KBC_PASS
+	"observability": {
+		"enabled": true
+	}
+}

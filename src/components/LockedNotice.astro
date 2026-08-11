@@ -1,0 +1,117 @@
+---
+/**
+ * The "Locked" screen. Rendered in place of the page body by
+ * src/overrides/MarkdownContent.astro.
+ *
+ * The body content is already gone by the time this renders — the remark
+ * plugin removed it at build time. This is purely what the student sees.
+ */
+interface Props {
+	title: string;
+	unlocksOn?: string;
+	lectureNo?: number;
+}
+
+const { title, unlocksOn, lectureNo } = Astro.props;
+---
+
+<div class="kbc-locked" role="status">
+	<div class="kbc-locked__glyph" aria-hidden="true">🔒</div>
+
+	<h2>This lecture hasn’t unlocked yet</h2>
+
+	<p class="kbc-locked__topic">
+		{lectureNo ? `Lecture ${lectureNo} · ` : ''}{title}
+	</p>
+
+	<p class="kbc-locked__body">
+		These notes unlock automatically right after the in-class lecture at
+		<strong>Kathmandu Bernhardt College</strong>. There’s nothing to request and no
+		key to enter — just check back after the session.
+	</p>
+
+	{
+		unlocksOn && (
+			<p class="kbc-locked__when">
+				Scheduled for <strong>{unlocksOn}</strong>
+			</p>
+		)
+	}
+
+	<a class="kbc-locked__cta" href="/">← Back to unlocked material</a>
+</div>
+
+<style>
+	.kbc-locked {
+		display: grid;
+		place-items: center;
+		gap: 0.85rem;
+		text-align: center;
+		min-height: 56vh;
+		padding: 3rem 1.5rem;
+		margin-block: 1rem;
+		background:
+			radial-gradient(
+				120% 80% at 50% 0%,
+				color-mix(in oklab, var(--kbc-accent) 12%, transparent),
+				transparent 70%
+			),
+			var(--kbc-bg-1);
+		border: 1px solid var(--kbc-line);
+		border-radius: var(--kbc-radius-lg);
+	}
+
+	.kbc-locked__glyph {
+		font-size: 3rem;
+		line-height: 1;
+		filter: grayscale(0.25);
+	}
+
+	.kbc-locked h2 {
+		margin: 0;
+		font-size: 1.4rem;
+		font-weight: 650;
+		color: var(--sl-color-white);
+		letter-spacing: -0.01em;
+	}
+
+	.kbc-locked__topic {
+		margin: 0;
+		padding: 0.32rem 0.85rem;
+		border-radius: 999px;
+		background: color-mix(in oklab, var(--kbc-accent) 14%, transparent);
+		color: var(--kbc-accent);
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+
+	.kbc-locked__body {
+		max-width: 44ch;
+		margin: 0;
+		color: var(--kbc-text-dim);
+		line-height: 1.65;
+	}
+
+	.kbc-locked__when {
+		margin: 0;
+		font-size: 0.88rem;
+		color: var(--kbc-text-dim);
+	}
+
+	.kbc-locked__cta {
+		margin-top: 0.6rem;
+		padding: 0.55rem 1.1rem;
+		border: 1px solid var(--kbc-line);
+		border-radius: var(--kbc-radius);
+		color: var(--kbc-text);
+		text-decoration: none;
+		font-size: 0.92rem;
+		transition:
+			background 0.15s var(--kbc-ease),
+			border-color 0.15s var(--kbc-ease);
+	}
+	.kbc-locked__cta:hover {
+		background: var(--kbc-bg-3);
+		border-color: var(--kbc-accent);
+	}
+</style>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="Inter, system-ui, sans-serif">
+<rect width="1200" height="750" fill="#2c2c2c"/>
+  <rect x="340" y="140" width="520" height="470" rx="16" fill="#ffffff"/>
+  <text x="380" y="200" fill="#333" font-size="22" font-weight="500">Kathmandu → Pokhara</text>
+       <text x="380" y="238" fill="#333" font-size="22" font-weight="500">Deluxe AC Coach</text>
+       <text x="380" y="276" fill="#333" font-size="22" font-weight="500">Departs 07:00, arrives 13:30</text>
+       <text x="380" y="314" fill="#333" font-size="22" font-weight="500">Seat 4A, window</text>
+       <text x="380" y="352" fill="#333" font-size="22" font-weight="500">NPR 1,850</text>
+       <text x="380" y="390" fill="#333" font-size="22" font-weight="500">Free cancellation until 24h before</text>
+       <rect x="380" y="420" width="440" height="48" rx="8" fill="#e8e8e8"/>
+       <text x="600" y="451" fill="#333" font-size="20" text-anchor="middle">Confirm booking</text>
+  <text x="1176" y="728" fill="#666" font-size="18" text-anchor="end">no hierarchy — everything competes</text></svg>

@@ -1,0 +1,30 @@
+---
+/**
+ * Default <head>, plus a blocking inline script that stamps the OS onto
+ * <html data-os="mac|win"> before first paint.
+ *
+ * This has to run before paint: <Shortcut> renders BOTH the macOS and Windows
+ * key spans and lets CSS hide one. Without this, Windows students would see a
+ * flash of ⌘ on every page load.
+ */
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<Default><slot /></Default>
+
+<script is:inline>
+	(() => {
+		try {
+			const stored = localStorage.getItem('kbc-os');
+			if (stored === 'mac' || stored === 'win') {
+				document.documentElement.dataset.os = stored;
+				return;
+			}
+			const platform =
+				navigator.userAgentData?.platform ?? navigator.platform ?? navigator.userAgent ?? '';
+			document.documentElement.dataset.os = /mac|iphone|ipad|ipod/i.test(platform) ? 'mac' : 'win';
+		} catch {
+			document.documentElement.dataset.os = 'win';
+		}
+	})();
+</script>

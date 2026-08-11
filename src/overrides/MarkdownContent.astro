@@ -1,0 +1,34 @@
+---
+/**
+ * LAYER 3 OF THE CONTENT LOCK — the visible part.
+ *
+ * On a locked page the <slot /> is already empty (the remark plugin stripped
+ * the AST at build time), so this swap is about showing something deliberate
+ * rather than a blank column. Not rendering the slot at all is belt-and-braces.
+ */
+// NOTE: we wrap starlight-image-zoom's override, NOT Starlight's own.
+// That plugin overrides MarkdownContent too, and a user-config override wins
+// over a plugin's — importing its version here keeps zoom working instead of
+// silently displacing it. It renders <ImageZoom /> then Starlight's default.
+// Bonus: locked pages skip the zoom machinery entirely, which is correct.
+import Default from 'starlight-image-zoom/overrides/MarkdownContent.astro';
+import LockedNotice from '../components/LockedNotice.astro';
+import { isLocked } from '../lib/lock';
+
+const { entry } = Astro.locals.starlightRoute;
+const locked = isLocked(entry.data);
+---
+
+{
+	locked ? (
+		<LockedNotice
+			title={entry.data.title}
+			unlocksOn={entry.data.unlocksOn}
+			lectureNo={entry.data.lectureNo}
+		/>
+	) : (
+		<Default>
+			<slot />
+		</Default>
+	)
+}

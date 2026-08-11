@@ -1,0 +1,93 @@
+---
+title: Colour & contrast
+description: Hue, value and saturation, and the contrast ratios that make text readable for everyone.
+lectureNo: 5
+estMinutes: 35
+isLocked: true
+unlocksOn: Week 4 · Lecture 5
+pagefind: false
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import { CompareSlider, Quiz } from '~/components/mdx';
+
+Colour is the fastest way to make a design feel considered, and the fastest way to
+make it unusable. This lecture covers both directions.
+
+## The three dimensions
+
+Every colour can be described by three properties, and confusing them is the root
+of most "my palette looks muddy" problems.
+
+- **Hue** — the position on the colour wheel. Red, green, blue.
+- **Saturation** — how pure the hue is. Drop saturation and you approach grey.
+- **Value** — how light or dark it is. This is the one that matters most for
+  readability, and the one beginners ignore.
+
+<Aside type="tip" title="The greyscale test">
+	Screenshot your design and desaturate it completely. If the hierarchy still reads,
+	your value structure is sound. If everything collapses into one flat grey, you have
+	been relying on hue to do a job only value can do.
+</Aside>
+
+## Contrast ratios
+
+WCAG defines contrast as a ratio between the relative luminance of two colours,
+running from 1:1 (identical) to 21:1 (black on white).
+
+| Content | AA minimum | AAA minimum |
+|---------|-----------|-------------|
+| Body text | 4.5:1 | 7:1 |
+| Large text (18pt+, or 14pt bold) | 3:1 | 4.5:1 |
+| UI components and graphics | 3:1 | — |
+
+The single most common failure in student work is light grey placeholder text on
+white — usually around 2.8:1, which fails AA comfortably.
+
+<CompareSlider
+	before="/media/compare/contrast-poor.svg"
+	after="/media/compare/contrast-aa.svg"
+	beforeLabel="2.9:1 — fails AA"
+	afterLabel="7.1:1 — passes AAA"
+	alt="The same sign-in form with failing and passing text contrast"
+	caption="Drag to compare. Nothing changes except the text and border values — the layout is identical."
+/>
+
+## Building a palette that works
+
+Start with value, not hue. Pick your darkest text colour and your lightest
+background first, confirm they clear 7:1, and only then choose an accent.
+
+An accent colour has one job: to be the most visually urgent thing on the screen.
+If you have four accents, you have none.
+
+<Quiz
+	questions={[
+		{
+			q: 'Your body text measures 3.8:1 against its background. What does this mean?',
+			options: [
+				'It passes AA for all text',
+				'It fails AA for body text but would pass AA for large text',
+				'It passes AAA',
+				'Contrast ratios do not apply to body text',
+			],
+			answer: 1,
+			explain:
+				'Body text needs 4.5:1 for AA, so 3.8:1 fails. Large text (18pt+, or 14pt bold) only needs 3:1, so the same pair would be acceptable at a larger size — which is often the cheapest fix.',
+		},
+		{
+			q: 'A design uses six equally saturated bright colours across its buttons. What is the most likely problem?',
+			options: [
+				'The file size will be too large',
+				'Nothing — more colour means more visual interest',
+				'With no dominant accent, nothing reads as the primary action',
+				'Bright colours always fail contrast requirements',
+			],
+			answer: 2,
+			explain:
+				'Visual hierarchy depends on one element being more urgent than the others. Six competing accents flatten the hierarchy, so the user has to read every button to find the one they want.',
+		},
+	]}
+/>

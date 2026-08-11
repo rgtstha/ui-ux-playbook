@@ -1,0 +1,117 @@
+---
+title: Auto Layout from scratch
+description: Build a card that resizes itself, using Figma's Auto Layout instead of manual positioning.
+lectureNo: 2
+estMinutes: 45
+isLocked: false
+figmaFile: https://www.figma.com/community
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import { Figure, CompareSlider, Quiz, Shortcut, ShortcutTable } from '~/components/mdx';
+
+Manual alignment works until the content changes. Then it all falls apart at once.
+Auto Layout is how you stop hand-positioning things.
+
+<CompareSlider
+	before="/media/compare/autolayout-manual.svg"
+	after="/media/compare/autolayout-applied.svg"
+	beforeLabel="Manual — breaks on longer text"
+	afterLabel="Auto Layout — reflows"
+	alt="A profile card with manual positioning versus Auto Layout when the name gets longer"
+	caption="Drag to compare. The name on the right is longer in both — only Auto Layout adapts."
+/>
+
+## Build it
+
+<Steps>
+
+1. **Create a frame.** Press <Shortcut mac="F" win="F" /> and drag out a frame
+   roughly 320×160.
+
+   <Figure
+   	src="/media/figma/02-auto-layout/step-01.svg"
+   	alt="An empty frame drawn on the Figma canvas with the frame tool active"
+   	caption="Any size will do — Auto Layout will take over sizing shortly."
+   />
+
+2. **Add your content.** An avatar (a circle is fine), a name and a role. Do not
+   worry about aligning them yet; that is the point.
+
+3. **Select the three layers** and apply Auto Layout with
+   <Shortcut mac="⇧ A" win="Shift A" />. Figma immediately stacks them and takes
+   over their positions.
+
+   <Figure
+   	src="/media/figma/02-auto-layout/step-03.svg"
+   	alt="The three layers stacked vertically after Auto Layout is applied"
+   	caption="Figma guesses a direction from the current arrangement. It is often wrong — fix it next."
+   />
+
+4. **Set the direction to horizontal** in the right panel, then set the gap to
+   `12` and padding to `16`.
+
+5. **Set the text to “Hug contents”** and the frame to “Fixed width”. Now type a
+   much longer name. The layout absorbs it instead of overlapping.
+
+   <Figure
+   	src="/media/figma/02-auto-layout/step-05.svg"
+   	alt="The card reflowing correctly with a much longer name"
+   	caption="This is the whole payoff: content changes, layout holds."
+   />
+
+6. **Nest it.** Select the name and role, apply Auto Layout to just those two,
+   and set that inner frame to vertical. Nested Auto Layout is how real
+   components are built.
+
+</Steps>
+
+<Aside type="caution" title="If the spacing collapses">
+	Almost always one of two things: the parent frame is set to a fixed height when it
+	should hug, or a child is set to “Fill container” when it should hug. Check the
+	resizing dropdowns before you touch the padding.
+</Aside>
+
+## Shortcuts
+
+<ShortcutTable
+	title="Auto Layout"
+	rows={[
+		{ action: 'Add Auto Layout', mac: '⇧ A', win: 'Shift A' },
+		{ action: 'Remove Auto Layout', mac: '⇧ ⌥ A', win: 'Shift Alt A' },
+		{ action: 'Select child layer', mac: '⏎', win: 'Enter' },
+		{ action: 'Select parent frame', mac: '⇧ ⏎', win: 'Shift Enter' },
+		{ action: 'Duplicate in place', mac: '⌘ D', win: 'Ctrl D' },
+	]}
+/>
+
+<Quiz
+	questions={[
+		{
+			q: 'Your Auto Layout frame has a fixed height, and adding a third line of text causes it to overflow. What is the fix?',
+			options: [
+				'Reduce the font size until it fits',
+				'Set the frame height to "Hug contents"',
+				'Remove Auto Layout',
+				'Increase the padding',
+			],
+			answer: 1,
+			explain:
+				'"Hug contents" tells the frame to size itself around whatever is inside. A fixed height forces a container that content can outgrow, which is exactly the manual-positioning problem Auto Layout exists to solve.',
+		},
+		{
+			q: 'Why nest Auto Layout frames instead of putting every layer in one?',
+			options: [
+				'It makes the file smaller',
+				'Figma requires it for more than three layers',
+				'Different groups need different directions and spacing',
+				'There is no reason — flat is always better',
+			],
+			answer: 2,
+			explain:
+				'A card is usually a horizontal row (avatar beside text) containing a vertical stack (name above role). One flat frame can only have one direction and one gap, so it cannot express both relationships.',
+		},
+	]}
+/>

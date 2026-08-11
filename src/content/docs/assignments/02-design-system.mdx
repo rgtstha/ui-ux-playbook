@@ -1,0 +1,38 @@
+---
+title: 'Assignment 2: A small design system'
+description: Build a reusable component set with published styles and variants.
+isLocked: true
+unlocksOn: Week 6 · after Lab 4
+pagefind: false
+estMinutes: 360
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import { Checklist } from '~/components/mdx';
+
+**Weight:** 10% of the final grade
+
+## The brief
+
+Build a small but complete design system for a single product idea: colour
+styles, text styles, and at least six components with variants.
+
+## Before you submit
+
+<Checklist
+	id="assignment-02-design-system"
+	title="Pre-flight checklist"
+	items={[
+		'Colour styles published, named by role (not by hue)',
+		'Text styles built from a documented type scale',
+		'At least six components, each with variants',
+		'Every component uses Auto Layout',
+		'Interactive states covered: default, hover, disabled',
+		'A cover frame showing the whole system at a glance',
+		'All contrast pairs pass WCAG AA',
+		'No detached instances anywhere in the file',
+		'File shared as "Anyone with the link → can view"',
+	]}
+/>

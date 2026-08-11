@@ -1,0 +1,193 @@
+/* ============================================================================
+   Cross-cutting UI. Per-widget styles live inside each .astro component.
+   Everything here reads from the tokens in theme.css.
+   ========================================================================== */
+
+/* --- Sidebar lock badge ---------------------------------------------------
+   Starlight renders badges as pills; for the 🔒 we want a bare glyph. */
+.sidebar-content .kbc-lock-badge,
+.kbc-lock-badge {
+	background: transparent !important;
+	border: 0 !important;
+	color: inherit !important;
+	padding: 0 !important;
+	font-size: 0.82em;
+	opacity: 0.55;
+	line-height: 1;
+}
+
+.sidebar-content a[data-locked='true'] {
+	color: var(--sl-color-gray-3);
+}
+.sidebar-content a[data-locked='true']:hover {
+	color: var(--sl-color-gray-2);
+}
+
+/* --- Splash / landing page ------------------------------------------------ */
+.hero {
+	position: relative;
+}
+
+/* A soft Figma-purple wash behind the hero, dark-canvas friendly. */
+.page .hero::before {
+	content: '';
+	position: absolute;
+	inset: -20% -10% auto -10%;
+	height: 130%;
+	pointer-events: none;
+	z-index: -1;
+	background:
+		radial-gradient(
+			55% 60% at 20% 15%,
+			color-mix(in oklab, var(--kbc-purple) 20%, transparent),
+			transparent 70%
+		),
+		radial-gradient(
+			45% 55% at 85% 25%,
+			color-mix(in oklab, var(--kbc-green) 14%, transparent),
+			transparent 70%
+		),
+		radial-gradient(
+			40% 50% at 60% 90%,
+			color-mix(in oklab, var(--kbc-orange) 12%, transparent),
+			transparent 70%
+		);
+	filter: blur(8px);
+}
+
+.hero h1 {
+	letter-spacing: -0.02em;
+}
+
+.hero .tagline {
+	color: var(--kbc-text-dim);
+	max-width: 46ch;
+}
+
+/* The KBC eyebrow line above the hero title. */
+.kbc-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 0.9rem;
+	padding: 0.32rem 0.8rem;
+	border: 1px solid var(--kbc-line);
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--kbc-accent) 10%, transparent);
+	color: var(--kbc-text);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+.kbc-eyebrow::before {
+	content: '';
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--kbc-green);
+	box-shadow: 0 0 0 3px color-mix(in oklab, var(--kbc-green) 25%, transparent);
+}
+
+/* --- Cards ---------------------------------------------------------------- */
+.card {
+	background: var(--kbc-bg-1);
+	border: 1px solid var(--kbc-line);
+	border-radius: var(--kbc-radius-lg);
+	transition:
+		border-color 0.18s var(--kbc-ease),
+		transform 0.18s var(--kbc-ease);
+}
+.card:hover {
+	border-color: color-mix(in oklab, var(--kbc-accent) 55%, var(--kbc-line));
+	transform: translateY(-2px);
+}
+.card .icon {
+	color: var(--kbc-accent);
+}
+
+/* Rotate the accent across a CardGrid so it reads as Figma's palette. */
+.card-grid > :nth-child(4n + 2) .icon {
+	color: var(--kbc-green);
+}
+.card-grid > :nth-child(4n + 3) .icon {
+	color: var(--kbc-orange);
+}
+.card-grid > :nth-child(4n + 4) .icon {
+	color: var(--kbc-blue);
+}
+
+/* --- Prose polish --------------------------------------------------------- */
+.sl-markdown-content :is(h2, h3) {
+	letter-spacing: -0.012em;
+}
+
+.sl-markdown-content :is(h2) {
+	padding-bottom: 0.3em;
+	border-bottom: 1px solid var(--kbc-line);
+}
+
+/* Screenshots read better with a frame on a dark canvas. */
+.sl-markdown-content img {
+	border-radius: var(--kbc-radius);
+	border: 1px solid var(--kbc-line);
+	background: var(--kbc-bg-1);
+}
+
+.sl-markdown-content blockquote {
+	border-inline-start-color: var(--kbc-accent);
+}
+
+/* Starlight <Steps> — tint the step numbers with the brand accent. */
+.sl-steps > li::before {
+	background: color-mix(in oklab, var(--kbc-accent) 22%, var(--kbc-bg-2)) !important;
+	border-color: color-mix(in oklab, var(--kbc-accent) 45%, transparent) !important;
+	color: var(--sl-color-white) !important;
+}
+
+/* --- Keyboard keys -------------------------------------------------------- */
+kbd {
+	display: inline-block;
+	min-width: 1.7em;
+	padding: 0.16em 0.46em;
+	border: 1px solid var(--kbc-line);
+	border-bottom-width: 2px;
+	border-radius: 6px;
+	background: var(--kbc-bg-2);
+	color: var(--kbc-text);
+	font-size: 0.86em;
+	font-weight: 600;
+	line-height: 1.5;
+	text-align: center;
+	white-space: nowrap;
+}
+
+/* --- macOS ⇄ Windows shortcut switching ----------------------------------
+   <Shortcut> and <ShortcutTable> render BOTH variants; this hides one based
+   on the `data-os` attribute that Head.astro stamps on <html> before paint.
+   Flipping that one attribute switches every shortcut on the page at once. */
+:root[data-os='mac'] .kbc-sc__win,
+:root[data-os='win'] .kbc-sc__mac {
+	display: none;
+}
+/* Fallback for the no-JS case, where data-os is never set. */
+:root:not([data-os]) .kbc-sc__mac {
+	display: none;
+}
+
+/* --- starlight-image-zoom, themed to the dark canvas ---------------------- */
+.starlight-image-zoom-dialog {
+	background: transparent;
+	border: 0;
+	max-width: 100vw;
+	max-height: 100vh;
+}
+.starlight-image-zoom-dialog::backdrop {
+	background: color-mix(in oklab, var(--kbc-bg-0) 93%, black);
+	backdrop-filter: blur(3px);
+}
+.starlight-image-zoom-dialog img {
+	border-radius: var(--kbc-radius);
+}
+.starlight-image-zoom-control {
+	color: var(--kbc-text);
+}

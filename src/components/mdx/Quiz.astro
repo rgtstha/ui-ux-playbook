@@ -1,0 +1,307 @@
+---
+/**
+ * Self-assessment quiz.
+ *
+ *   <Quiz questions={[
+ *     {
+ *       q: 'Which Figma feature keeps spacing consistent as text length changes?',
+ *       options: ['Constraints', 'Auto Layout', 'Boolean groups', 'Masks'],
+ *       answer: 1,
+ *       explain: 'Auto Layout re-flows children and maintains padding and gap.'
+ *     },
+ *   ]} />
+ *
+ * NOTE: the correct answers are present in the DOM. That is the right trade-off
+ * for a *self*-check — it needs no server and works offline. Do not reuse this
+ * component for anything graded.
+ */
+interface Question {
+	q: string;
+	options: string[];
+	/** Zero-based index into `options`. */
+	answer: number;
+	explain?: string;
+}
+
+interface Props {
+	questions: Question[];
+	title?: string;
+}
+
+const { questions, title = 'Check your understanding' } = Astro.props;
+const answers = questions.map((q) => q.answer);
+---
+
+<kbc-quiz class="kbc-quiz" data-answers={JSON.stringify(answers)}>
+	<header class="kbc-quiz__head">
+		<h3>{title}</h3>
+		<p class="kbc-quiz__meta">
+			{questions.length} question{questions.length === 1 ? '' : 's'} · self-check, not graded
+		</p>
+	</header>
+
+	{
+		questions.map((question, qi) => (
+			<section class="kbc-quiz__q" data-q={qi}>
+				<p class="kbc-quiz__prompt">
+					<span class="kbc-quiz__num">{qi + 1}</span>
+					{question.q}
+				</p>
+
+				<div class="kbc-quiz__options" role="group" aria-label={`Question ${qi + 1}`}>
+					{question.options.map((option, oi) => (
+						<button type="button" class="kbc-quiz__opt" data-opt={oi}>
+							<span class="kbc-quiz__marker">{String.fromCharCode(65 + oi)}</span>
+							<span class="kbc-quiz__text">{option}</span>
+							<span class="kbc-quiz__icon" aria-hidden="true" />
+						</button>
+					))}
+				</div>
+
+				{question.explain && (
+					<div class="kbc-quiz__explain" hidden>
+						<strong>Why:</strong> {question.explain}
+					</div>
+				)}
+			</section>
+		))
+	}
+
+	<p class="kbc-quiz__score" role="status" hidden></p>
+</kbc-quiz>
+
+<script>
+	class KbcQuiz extends HTMLElement {
+		connectedCallback() {
+			const answers: number[] = JSON.parse(this.dataset.answers || '[]');
+			const scoreEl = this.querySelector<HTMLElement>('.kbc-quiz__score');
+			let answered = 0;
+			let correct = 0;
+
+			this.addEventListener('click', (event) => {
+				const target = event.target as HTMLElement | null;
+				const button = target?.closest<HTMLButtonElement>('.kbc-quiz__opt');
+				if (!button || !this.contains(button)) return;
+
+				const question = button.closest<HTMLElement>('.kbc-quiz__q');
+				if (!question || question.dataset.done === 'true') return;
+				question.dataset.done = 'true';
+
+				const qi = Number(question.dataset.q);
+				const chosen = Number(button.dataset.opt);
+				const rightIndex = answers[qi];
+				const isRight = chosen === rightIndex;
+
+				button.classList.add(isRight ? 'is-correct' : 'is-wrong');
+				button.setAttribute('aria-live', 'polite');
+
+				// Always reveal the correct option, even when they got it wrong.
+				if (!isRight) {
+					question
+						.querySelector(`.kbc-quiz__opt[data-opt="${rightIndex}"]`)
+						?.classList.add('is-answer');
+				}
+
+				question.querySelectorAll<HTMLButtonElement>('.kbc-quiz__opt').forEach((other) => {
+					other.setAttribute('aria-disabled', 'true');
+					if (other !== button) other.classList.add('is-muted');
+				});
+
+				const explain = question.querySelector<HTMLElement>('.kbc-quiz__explain');
+				if (explain) explain.hidden = false;
+
+				answered += 1;
+				if (isRight) correct += 1;
+
+				if (scoreEl && answered === answers.length) {
+					scoreEl.hidden = false;
+					scoreEl.textContent = `You got ${correct} of ${answers.length} right.`;
+					scoreEl.classList.toggle('is-perfect', correct === answers.length);
+				}
+			});
+		}
+	}
+
+	if (!customElements.get('kbc-quiz')) customElements.define('kbc-quiz', KbcQuiz);
+</script>
+
+<style>
+	.kbc-quiz {
+		display: block;
+		margin: 2rem 0;
+		padding: 1.25rem 1.25rem 1rem;
+		background: var(--kbc-bg-1);
+		border: 1px solid var(--kbc-line);
+		border-radius: var(--kbc-radius-lg);
+	}
+
+	.kbc-quiz__head h3 {
+		margin: 0;
+		font-size: 1.05rem;
+		color: var(--sl-color-white);
+	}
+	.kbc-quiz__meta {
+		margin: 0.2rem 0 0;
+		font-size: 0.8rem;
+		color: var(--kbc-text-dim);
+	}
+
+	.kbc-quiz__q + .kbc-quiz__q {
+		margin-top: 1.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--kbc-line);
+	}
+	.kbc-quiz__q {
+		margin-top: 1.25rem;
+	}
+
+	.kbc-quiz__prompt {
+		display: flex;
+		gap: 0.6rem;
+		align-items: baseline;
+		margin: 0 0 0.75rem;
+		font-weight: 550;
+		color: var(--kbc-text);
+		line-height: 1.5;
+	}
+
+	.kbc-quiz__num {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 50%;
+		background: color-mix(in oklab, var(--kbc-accent) 22%, var(--kbc-bg-2));
+		color: var(--sl-color-white);
+		font-size: 0.75rem;
+		font-weight: 700;
+	}
+
+	.kbc-quiz__options {
+		display: grid;
+		gap: 0.45rem;
+	}
+
+	.kbc-quiz__opt {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		width: 100%;
+		padding: 0.65rem 0.85rem;
+		background: var(--kbc-bg-2);
+		border: 1px solid var(--kbc-line);
+		border-radius: var(--kbc-radius);
+		color: var(--kbc-text);
+		font: inherit;
+		font-size: 0.93rem;
+		text-align: start;
+		cursor: pointer;
+		transition:
+			border-color 0.15s var(--kbc-ease),
+			background 0.15s var(--kbc-ease),
+			opacity 0.15s var(--kbc-ease);
+	}
+
+	.kbc-quiz__opt:hover:not([aria-disabled='true']) {
+		border-color: var(--kbc-accent);
+		background: var(--kbc-bg-3);
+	}
+	.kbc-quiz__opt[aria-disabled='true'] {
+		cursor: default;
+	}
+	.kbc-quiz__opt:focus-visible {
+		outline: 2px solid var(--kbc-accent);
+		outline-offset: 2px;
+	}
+
+	.kbc-quiz__marker {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 1.45rem;
+		height: 1.45rem;
+		border: 1px solid var(--kbc-line);
+		border-radius: 6px;
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--kbc-text-dim);
+	}
+
+	.kbc-quiz__text {
+		flex: 1;
+	}
+
+	.kbc-quiz__icon {
+		flex: none;
+		width: 1.1rem;
+		text-align: center;
+		font-weight: 700;
+	}
+
+	/* --- result states --- */
+	.kbc-quiz__opt.is-correct {
+		border-color: var(--kbc-green);
+		background: color-mix(in oklab, var(--kbc-green) 18%, var(--kbc-bg-2));
+	}
+	.kbc-quiz__opt.is-correct .kbc-quiz__marker {
+		border-color: var(--kbc-green);
+		color: var(--kbc-green);
+	}
+	.kbc-quiz__opt.is-correct .kbc-quiz__icon::after {
+		content: '✓';
+		color: var(--kbc-green);
+	}
+
+	.kbc-quiz__opt.is-wrong {
+		border-color: var(--kbc-red);
+		background: color-mix(in oklab, var(--kbc-red) 18%, var(--kbc-bg-2));
+	}
+	.kbc-quiz__opt.is-wrong .kbc-quiz__marker {
+		border-color: var(--kbc-red);
+		color: var(--kbc-red);
+	}
+	.kbc-quiz__opt.is-wrong .kbc-quiz__icon::after {
+		content: '✕';
+		color: var(--kbc-red);
+	}
+
+	.kbc-quiz__opt.is-answer {
+		border-color: var(--kbc-green);
+		border-style: dashed;
+		opacity: 1;
+	}
+	.kbc-quiz__opt.is-answer .kbc-quiz__icon::after {
+		content: '←';
+		color: var(--kbc-green);
+	}
+
+	.kbc-quiz__opt.is-muted:not(.is-answer) {
+		opacity: 0.45;
+	}
+
+	.kbc-quiz__explain {
+		margin-top: 0.7rem;
+		padding: 0.7rem 0.85rem;
+		background: var(--kbc-bg-2);
+		border-inline-start: 3px solid var(--kbc-accent);
+		border-radius: 0 var(--kbc-radius) var(--kbc-radius) 0;
+		color: var(--kbc-text-dim);
+		font-size: 0.88rem;
+		line-height: 1.6;
+	}
+	.kbc-quiz__explain strong {
+		color: var(--kbc-accent);
+	}
+
+	.kbc-quiz__score {
+		margin: 1.25rem 0 0;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--kbc-line);
+		font-weight: 600;
+		color: var(--kbc-text);
+	}
+	.kbc-quiz__score.is-perfect {
+		color: var(--kbc-green);
+	}
+</style>

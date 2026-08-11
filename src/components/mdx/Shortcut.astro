@@ -1,0 +1,72 @@
+---
+/**
+ * An inline key combination that follows the site-wide OS setting.
+ *
+ *   Apply Auto Layout with <Shortcut mac="⇧ A" win="Shift A" />.
+ *
+ * Both variants are rendered; CSS in components.css hides one based on
+ * <html data-os>. Flipping that single attribute switches every shortcut on
+ * the page at once — no re-render, no per-instance JS. The toggle button
+ * lives in <ShortcutTable>.
+ */
+interface Props {
+	/** Space-separated keys, e.g. "⌘ ⌥ K". */
+	mac: string;
+	/** Space-separated keys, e.g. "Ctrl Alt K". */
+	win: string;
+	/** Optional label rendered before the keys. */
+	action?: string;
+}
+
+const { mac, win, action } = Astro.props;
+const keys = (value: string) => value.trim().split(/\s+/);
+---
+
+<span class="kbc-sc">
+	{action && <span class="kbc-sc__action">{action}</span>}
+
+	<span class="kbc-sc__mac">
+		{
+			keys(mac).map((key, i) => (
+				<Fragment>
+					{i > 0 && <span class="kbc-sc__plus">+</span>}
+					<kbd>{key}</kbd>
+				</Fragment>
+			))
+		}
+	</span>
+
+	<span class="kbc-sc__win">
+		{
+			keys(win).map((key, i) => (
+				<Fragment>
+					{i > 0 && <span class="kbc-sc__plus">+</span>}
+					<kbd>{key}</kbd>
+				</Fragment>
+			))
+		}
+	</span>
+</span>
+
+<style>
+	.kbc-sc {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		white-space: nowrap;
+	}
+	.kbc-sc__action {
+		color: var(--kbc-text-dim);
+		font-size: 0.9em;
+	}
+	.kbc-sc__mac,
+	.kbc-sc__win {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.22rem;
+	}
+	.kbc-sc__plus {
+		color: var(--kbc-text-dim);
+		font-size: 0.78em;
+	}
+</style>

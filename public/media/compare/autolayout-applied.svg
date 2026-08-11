@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="Inter, system-ui, sans-serif">
+<rect width="1200" height="750" fill="#2c2c2c"/>
+  <rect x="300" y="250" width="600" height="170" rx="14" fill="#ffffff"/>
+  <circle cx="380" cy="335" r="42" fill="#a259ff"/>
+  <text x="380" y="346" fill="#fff" font-size="30" font-weight="700" text-anchor="middle">RS</text>
+  <text x="450" y="322" fill="#111" font-size="26" font-weight="700">Ranjit Shrestha Adhikari</text>
+       <text x="450" y="356" fill="#666" font-size="19">Course Instructor</text>
+       <text x="450" y="396" fill="#0acf83" font-size="16">frame hugs contents — nothing clips</text>
+  <text x="1176" y="728" fill="#666" font-size="18" text-anchor="end">Auto Layout</text></svg>

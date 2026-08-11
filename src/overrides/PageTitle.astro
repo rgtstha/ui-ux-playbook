@@ -1,0 +1,49 @@
+---
+/**
+ * Prefixes the <h1> with 🔒 on locked pages. Keeps `id="_top"` so Starlight's
+ * skip link and "back to top" behaviour keep working.
+ */
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { isLocked } from '../lib/lock';
+
+const { entry } = Astro.locals.starlightRoute;
+const locked = isLocked(entry.data);
+---
+
+{
+	locked ? (
+		<h1 id="_top" class="kbc-title--locked">
+			<span class="kbc-title__lock" aria-hidden="true">
+				🔒
+			</span>
+			{entry.data.title}
+			<span class="sr-only"> (locked until the lecture)</span>
+		</h1>
+	) : (
+		<Default>
+			<slot />
+		</Default>
+	)
+}
+
+<style>
+	.kbc-title--locked {
+		color: var(--sl-color-gray-2);
+	}
+	.kbc-title__lock {
+		margin-inline-end: 0.35rem;
+		opacity: 0.6;
+		font-size: 0.8em;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+</style>

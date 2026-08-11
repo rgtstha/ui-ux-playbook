@@ -1,0 +1,68 @@
+---
+/**
+ * A screenshot or animation with a caption.
+ *
+ * IMPORTANT — animated assets (GIF / animated WebP) must be passed as a plain
+ * string path under `public/`, e.g. "/media/figma/03-autolayout/step-04.webp".
+ * Do NOT import them through `astro:assets`: sharp will flatten an animated
+ * WebP to a single frame. Static PNG/JPG screenshots may be imported and
+ * passed as ImageMetadata, which gives correct intrinsic dimensions for free.
+ *
+ * Click-to-enlarge: starlight-image-zoom's rehype pass only matches plain
+ * markdown images and <Image>, so a component like this one is invisible to
+ * it. Wrapping the <img> in the plugin's own <Zoom> is the supported way in.
+ */
+import { Zoom } from 'starlight-image-zoom/components';
+
+interface Props {
+	src: string | ImageMetadata;
+	alt: string;
+	caption?: string;
+	width?: number;
+	height?: number;
+	/** Set false for transparent PNGs that shouldn't get a panel background. */
+	frame?: boolean;
+}
+
+const { src, alt, caption, width, height, frame = true } = Astro.props;
+
+const isImported = typeof src !== 'string';
+const resolvedSrc = isImported ? src.src : src;
+const w = width ?? (isImported ? src.width : undefined);
+const h = height ?? (isImported ? src.height : undefined);
+---
+
+<figure class:list={['kbc-figure', { 'kbc-figure--frame': frame }]}>
+	<Zoom label={alt}>
+		<img src={resolvedSrc} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+	</Zoom>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	.kbc-figure {
+		margin: 1.25rem 0;
+	}
+
+	.kbc-figure img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--kbc-radius);
+		cursor: zoom-in;
+	}
+
+	.kbc-figure--frame img {
+		border: 1px solid var(--kbc-line);
+		background: var(--kbc-bg-1);
+	}
+
+	.kbc-figure figcaption {
+		margin-top: 0.55rem;
+		padding-inline-start: 0.7rem;
+		border-inline-start: 2px solid var(--kbc-accent);
+		color: var(--kbc-text-dim);
+		font-size: 0.87rem;
+		line-height: 1.55;
+	}
+</style>

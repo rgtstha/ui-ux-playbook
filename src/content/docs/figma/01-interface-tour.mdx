@@ -1,0 +1,111 @@
+---
+title: The Figma interface
+description: A guided tour of every panel in Figma, and the handful of shortcuts worth learning first.
+lectureNo: 1
+estMinutes: 30
+isLocked: false
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import { Figure, Quiz, Shortcut, ShortcutTable } from '~/components/mdx';
+
+Figma looks busy the first time you open it. It is really only four regions, and
+you can ignore most of each one for the first few weeks.
+
+<Figure
+	src="/media/figma/01-interface-tour/overview.svg"
+	alt="The Figma editor with the toolbar, layers panel, canvas and properties panel labelled"
+	caption="The four regions: toolbar (top), layers (left), canvas (centre), properties (right)."
+/>
+
+<Steps>
+
+1. **Open a new design file.** From the Figma home screen, click
+   **+ Design file**. You get an empty canvas — an infinite one, which is the
+   point.
+
+2. **Find the toolbar.** Top-left holds the tools you switch between: move,
+   frame, shape, pen, text, comment. Everything here has a single-key shortcut,
+   which is why professionals rarely click it.
+
+   <Figure
+   	src="/media/figma/01-interface-tour/toolbar.svg"
+   	alt="Close-up of the Figma toolbar with the move, frame, shape, pen and text tools"
+   	caption="Learn these five keys and you can stop visiting this toolbar: V, F, R, P, T."
+   />
+
+3. **Look at the left panel.** Two tabs: **Layers** (everything in the current
+   page, nested) and **Assets** (components you can reuse). You will live in
+   Layers.
+
+4. **Look at the right panel.** This is context-sensitive — it shows properties
+   for whatever is selected. Select nothing and it shows page settings instead.
+   If the panel looks wrong, check what you have selected.
+
+5. **Pan and zoom.** Space-drag pans. Scroll zooms. `⇧ 1` fits everything on
+   screen, which is the fastest way to recover when you get lost.
+
+</Steps>
+
+## Shortcuts worth learning today
+
+<ShortcutTable
+	title="Navigation and tools"
+	rows={[
+		{ action: 'Move tool', mac: 'V', win: 'V' },
+		{ action: 'Frame tool', mac: 'F', win: 'F' },
+		{ action: 'Rectangle', mac: 'R', win: 'R' },
+		{ action: 'Text', mac: 'T', win: 'T' },
+		{ action: 'Zoom to fit', mac: '⇧ 1', win: 'Shift 1' },
+		{ action: 'Zoom to selection', mac: '⇧ 2', win: 'Shift 2' },
+		{ action: 'Pan', mac: 'Space Drag', win: 'Space Drag' },
+		{ action: 'Show/hide UI', mac: '⌘ .', win: 'Ctrl .' },
+	]}
+/>
+
+<Aside type="tip">
+	Press <Shortcut mac="⌃ ⇧ ?" win="Ctrl Shift ?" /> at any time to open Figma's own
+	shortcut panel. It highlights keys as you use them, which is a surprisingly effective
+	way to learn.
+</Aside>
+
+## Frames are not artboards
+
+If you have used other design tools, you may expect "artboards" — fixed canvases
+you draw inside. Figma has **frames**, which look similar but are recursive: a
+frame can contain frames, and any frame can be resized, nested or turned into a
+component.
+
+This matters more than it sounds. Almost everything you will learn later —
+Auto Layout, components, responsive resizing — is a property of frames.
+
+<Quiz
+	questions={[
+		{
+			q: 'You select a rectangle and the right panel shows different options than when you selected a text layer. Why?',
+			options: [
+				'Figma is loading and the panel has not refreshed',
+				'The right panel is context-sensitive and shows properties for the current selection',
+				'You are in the wrong file mode',
+				'Rectangles and text cannot be edited in the same file',
+			],
+			answer: 1,
+			explain:
+				'The properties panel always reflects the current selection. If it shows something unexpected, the fastest diagnosis is to check the Layers panel to see what is actually selected.',
+		},
+		{
+			q: 'What makes a Figma frame different from a traditional artboard?',
+			options: [
+				'Frames can only hold images',
+				'Frames cannot be resized once created',
+				'Frames can be nested inside other frames and carry layout behaviour',
+				'There is no difference, it is just a different name',
+			],
+			answer: 2,
+			explain:
+				'Nesting is the key difference. Because frames contain frames, features like Auto Layout and responsive constraints can cascade through a design — which is what makes Figma layouts adaptable.',
+		},
+	]}
+/>

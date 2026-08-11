@@ -1,0 +1,105 @@
+---
+title: Visual hierarchy
+description: How size, weight, colour and space decide what a user reads first.
+lectureNo: 2
+estMinutes: 30
+isLocked: false
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import { CompareSlider, Quiz } from '~/components/mdx';
+
+Every screen makes a claim about what matters most. Visual hierarchy is how you
+make that claim deliberately instead of by accident.
+
+## The tools, in order of strength
+
+When two elements compete, the one that wins is usually decided in this order:
+
+1. **Size** — the bluntest instrument. Bigger reads first.
+2. **Weight** — bold text outranks regular at the same size.
+3. **Colour and contrast** — high contrast pulls the eye; low contrast recedes.
+4. **Space** — isolation creates importance. An element with room around it reads
+   as separate and significant.
+5. **Position** — top-left first in left-to-right reading cultures, but this is
+   weaker than people assume.
+
+<Aside type="note" title="Space is the one students skip">
+	Size and colour are obvious, so beginners over-use them and end up with a screen
+	where six things all shout. Space costs nothing visually and is usually the fix.
+</Aside>
+
+## One primary action
+
+A screen should have exactly one element that is clearly the most important. If
+you cannot point at it in half a second, neither can your user.
+
+<CompareSlider
+	before="/media/compare/hierarchy-flat.svg"
+	after="/media/compare/hierarchy-fixed.svg"
+	beforeLabel="Flat — everything competes"
+	afterLabel="Hierarchy applied"
+	alt="A booking card before and after applying visual hierarchy"
+	caption="Drag to compare. Same content, same colours — only size, weight and spacing changed."
+/>
+
+## The squint test
+
+Step back from your screen and squint until the text becomes unreadable shapes.
+What still stands out is your actual hierarchy. If the wrong thing survives —
+or if everything survives equally — you have work to do.
+
+This is faster and more honest than asking a friend, because it removes your
+ability to read the content and be reassured by it.
+
+## Grouping
+
+Related things should look related. Two labels that belong to the same field
+should be closer to each other than to anything else. This sounds trivial and is
+responsible for a large share of "this form feels confusing" reactions.
+
+The rule of thumb: **the space between groups must be visibly larger than the
+space within a group.** If they are equal, the grouping does not exist.
+
+<Quiz
+	questions={[
+		{
+			q: 'A form has 16px between every element — between a label and its input, and between separate fields. What is the likely effect?',
+			options: [
+				'It looks clean and consistent, which is ideal',
+				'Users cannot tell which label belongs to which input',
+				'The form will fail contrast requirements',
+				'Nothing — spacing does not affect comprehension',
+			],
+			answer: 1,
+			explain:
+				'Uniform spacing destroys grouping. A label needs to sit closer to its own input than to the next field, otherwise the eye has no cue about which pairs belong together.',
+		},
+		{
+			q: 'You squint at your design and three elements remain equally prominent. What does this tell you?',
+			options: [
+				'The hierarchy is working well — three levels is ideal',
+				'There is no clear primary element, so users must decide for themselves',
+				'The contrast is too high',
+				'You need to add more colour',
+			],
+			answer: 1,
+			explain:
+				'Equal prominence means no hierarchy. The point of the squint test is that whatever survives is what the user perceives first — if three things survive, the screen has not made a claim about what matters.',
+		},
+		{
+			q: 'Which change would most reliably make a primary button stand out, assuming the layout is otherwise unchanged?',
+			options: [
+				'Adding a drop shadow to every button',
+				'Making all buttons slightly larger',
+				'Giving the primary button a filled accent colour and the others a plain outline',
+				'Moving all buttons to the top of the screen',
+			],
+			answer: 2,
+			explain:
+				'Hierarchy is relative, not absolute. Making everything bigger or adding shadows to everything preserves the competition. Differentiating one element from the rest is what creates a primary action.',
+		},
+	]}
+/>
