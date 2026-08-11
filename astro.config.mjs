@@ -5,11 +5,11 @@ import starlightImageZoom from 'starlight-image-zoom';
 import { remarkLockContent } from './src/plugins/remark-lock-content.mjs';
 
 /**
- * ⚠️ CHANGE ME before deploying.
- * Your custom domain, no trailing slash. Also update `public/CNAME` to match.
+ * Custom domain, no trailing slash. Must match `public/CNAME` exactly and the
+ * `pattern` in worker/wrangler.jsonc.
  * Override at build time with:  SITE_URL=https://example.com npm run build
  */
-const SITE = process.env.SITE_URL ?? 'https://uiux.kbc.edu.np';
+const SITE = process.env.SITE_URL ?? 'https://uiuxplaybook.shrestharanjit.com.np';
 
 export default defineConfig({
 	site: SITE,

@@ -4,14 +4,13 @@
 	"main": "src/worker.js",
 	"compatibility_date": "2026-08-01",
 
-	// ⚠️ CHANGE BOTH to your real domain, then run `npx wrangler deploy`.
-	// `zone_name` is the root zone in your Cloudflare account; `pattern` is the
-	// hostname the site is served from. The DNS record for `pattern` must be
+	// `zone_name` is the root zone in the Cloudflare account; `pattern` is the
+	// hostname the site is served from. The DNS record for `pattern` MUST be
 	// Proxied (orange cloud) or this route will never fire.
 	"routes": [
 		{
-			"pattern": "uiux.kbc.edu.np/*",
-			"zone_name": "kbc.edu.np"
+			"pattern": "uiuxplaybook.shrestharanjit.com.np/*",
+			"zone_name": "shrestharanjit.com.np"
 		}
 	],
 

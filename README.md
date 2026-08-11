@@ -140,11 +140,15 @@ Developer Pack**.
 
 ### Custom domain
 
-1. Set your domain in `astro.config.mjs` (`SITE`).
-2. `cp public/CNAME.example public/CNAME` and put your domain in it.
-3. Settings → Pages → Custom domain → the same value.
-4. Cloudflare DNS — subdomain: `CNAME uiux → <you>.github.io`.
-   Apex: `A` records to `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`.
+Live at **`uiuxplaybook.shrestharanjit.com.np`**. Already wired into
+`astro.config.mjs` (`SITE`), `public/CNAME` and `worker/wrangler.jsonc` — those
+three must always agree.
+
+Cloudflare DNS record:
+
+| Type | Name | Target | Proxy |
+|---|---|---|---|
+| CNAME | `uiuxplaybook` | `rgtstha.github.io` | see the trap below |
 
 **Certificate ordering trap:** set the DNS record to **DNS-only (grey cloud)
 first**. GitHub provisions its TLS certificate over an HTTP-01 challenge, which
@@ -157,8 +161,7 @@ Never *Flexible* — combined with Enforce HTTPS it causes a redirect loop.
 
 ```bash
 cd worker
-# edit wrangler.jsonc → set `pattern` and `zone_name` to your domain
-npx wrangler secret put KBC_USER
+npx wrangler secret put KBC_USER     # e.g. bca
 npx wrangler secret put KBC_PASS     # ASCII only — atob decodes latin1
 npx wrangler deploy
 ```
