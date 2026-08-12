@@ -3,7 +3,7 @@
 Six silent screen recordings, each turned into a looping animated WebP:
 
 ```
-scripts/make-demo.sh ~/Desktop/rec.mov public/media/figma/02-creating-button-component/<name>.webp
+scripts/make-demo.sh ~/Desktop/rec.mov public/media/figma/design-system/01-creating-button-component/<name>.webp
 ```
 
 Recording on macOS: <kbd>⌘ ⇧ 5</kbd> → **Record Selected Portion**. Drag the box
