@@ -8,10 +8,11 @@ import { isLocked } from '../lib/lock';
 
 const { entry } = Astro.locals.starlightRoute;
 const locked = isLocked(entry.data);
+const isSplash = entry.data.template === 'splash';
 ---
 
 {
-	locked ? (
+	isSplash ? null : locked ? (
 		<h1 id="_top" class="kbc-title--locked">
 			<span class="kbc-title__lock" aria-hidden="true">
 				🔒

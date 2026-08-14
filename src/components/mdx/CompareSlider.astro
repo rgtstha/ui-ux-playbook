@@ -97,16 +97,16 @@ const autoRatio =
 <style>
 	.kbc-compare {
 		display: block;
-		margin: 1.75rem 0;
+		margin: 2.2rem 0;
 	}
 
 	.kbc-compare__stage {
 		position: relative;
 		aspect-ratio: var(--ratio);
 		overflow: hidden;
-		border: 1px solid var(--kbc-line);
-		border-radius: var(--kbc-radius);
-		background: var(--kbc-bg-1);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--bg-1);
 		user-select: none;
 		touch-action: pan-y;
 	}
@@ -120,7 +120,6 @@ const autoRatio =
 		display: block;
 	}
 
-	/* Left of the divider = before, right = after. */
 	.kbc-compare__img--after {
 		clip-path: inset(0 0 0 var(--pos));
 	}
@@ -132,8 +131,8 @@ const autoRatio =
 		left: var(--pos);
 		width: 2px;
 		margin-left: -1px;
-		background: var(--kbc-accent);
-		box-shadow: 0 0 0 1px color-mix(in oklab, var(--kbc-bg-0) 55%, transparent);
+		background: var(--text);
+		box-shadow: none;
 		pointer-events: none;
 	}
 
@@ -144,14 +143,15 @@ const autoRatio =
 		translate: -50% -50%;
 		display: grid;
 		place-items: center;
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 2.2rem;
+		height: 2.2rem;
 		border-radius: 50%;
-		background: var(--kbc-accent);
-		color: #fff;
-		font-size: 0.95rem;
+		background: var(--text);
+		color: var(--bg-0);
+		font-size: 0.9rem;
 		font-weight: 700;
-		box-shadow: var(--sl-shadow-md);
+		border: 1px solid var(--line);
+		box-shadow: none;
 	}
 
 	.kbc-compare__range {
@@ -176,42 +176,40 @@ const autoRatio =
 		border: 0;
 		background: transparent;
 	}
-	/* Keyboard users need to see where focus is. */
 	.kbc-compare__range:focus-visible {
-		outline: 2px solid var(--kbc-accent);
+		outline: 2px solid var(--text);
 		outline-offset: 3px;
-		border-radius: var(--kbc-radius);
+		border-radius: var(--radius);
 	}
 
 	.kbc-compare__tag {
 		position: absolute;
-		top: 0.6rem;
+		top: 0.75rem;
 		z-index: 2;
-		padding: 0.25rem 0.6rem;
-		border-radius: 999px;
-		background: color-mix(in oklab, var(--kbc-bg-0) 78%, transparent);
-		backdrop-filter: blur(6px);
-		color: var(--kbc-text);
-		font-size: 0.74rem;
-		font-weight: 650;
-		letter-spacing: 0.01em;
+		padding: 0.2rem 0.55rem;
+		border-radius: 4px;
+		background: var(--bg-0);
+		border: 1px solid var(--line);
+		color: var(--text);
+		font-family: var(--sl-font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
 		pointer-events: none;
 	}
 	.kbc-compare__tag--before {
-		left: 0.6rem;
-		border: 1px solid color-mix(in oklab, var(--kbc-red) 55%, transparent);
+		left: 0.75rem;
 	}
 	.kbc-compare__tag--after {
-		right: 0.6rem;
-		border: 1px solid color-mix(in oklab, var(--kbc-green) 55%, transparent);
+		right: 0.75rem;
 	}
 
 	.kbc-compare__caption {
-		margin: 0.55rem 0 0;
-		padding-inline-start: 0.7rem;
-		border-inline-start: 2px solid var(--kbc-accent);
-		color: var(--kbc-text-dim);
-		font-size: 0.87rem;
+		margin: 0.65rem 0 0;
+		padding-inline-start: 0.75rem;
+		border-inline-start: 2px solid var(--text);
+		color: var(--text-dim);
+		font-size: 0.88rem;
 		line-height: 1.55;
 	}
 </style>

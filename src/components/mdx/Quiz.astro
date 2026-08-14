@@ -128,41 +128,43 @@ const answers = questions.map((q) => q.answer);
 <style>
 	.kbc-quiz {
 		display: block;
-		margin: 2rem 0;
-		padding: 1.25rem 1.25rem 1rem;
-		background: var(--kbc-bg-1);
-		border: 1px solid var(--kbc-line);
-		border-radius: var(--kbc-radius-lg);
+		margin: 2.2rem 0;
+		padding: 1.4rem;
+		background: var(--bg-1);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
 	}
 
 	.kbc-quiz__head h3 {
 		margin: 0;
-		font-size: 1.05rem;
-		color: var(--sl-color-white);
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--text);
 	}
 	.kbc-quiz__meta {
-		margin: 0.2rem 0 0;
-		font-size: 0.8rem;
-		color: var(--kbc-text-dim);
+		margin: 0.25rem 0 0;
+		font-family: var(--sl-font-mono);
+		font-size: 0.76rem;
+		color: var(--text-dim);
 	}
 
 	.kbc-quiz__q + .kbc-quiz__q {
-		margin-top: 1.5rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--kbc-line);
+		margin-top: 1.8rem;
+		padding-top: 1.5rem;
+		border-top: 1px dashed var(--line);
 	}
 	.kbc-quiz__q {
-		margin-top: 1.25rem;
+		margin-top: 1.4rem;
 	}
 
 	.kbc-quiz__prompt {
 		display: flex;
-		gap: 0.6rem;
+		gap: 0.65rem;
 		align-items: baseline;
-		margin: 0 0 0.75rem;
-		font-weight: 550;
-		color: var(--kbc-text);
-		line-height: 1.5;
+		margin: 0 0 0.85rem;
+		font-weight: 600;
+		color: var(--text);
+		line-height: 1.55;
 	}
 
 	.kbc-quiz__num {
@@ -172,46 +174,45 @@ const answers = questions.map((q) => q.answer);
 		width: 1.5rem;
 		height: 1.5rem;
 		border-radius: 50%;
-		background: color-mix(in oklab, var(--kbc-accent) 22%, var(--kbc-bg-2));
-		color: var(--sl-color-white);
+		background: var(--bg-2);
+		border: 1px solid var(--line);
+		color: var(--text);
+		font-family: var(--sl-font-mono);
 		font-size: 0.75rem;
 		font-weight: 700;
 	}
 
 	.kbc-quiz__options {
 		display: grid;
-		gap: 0.45rem;
+		gap: 0.5rem;
 	}
 
 	.kbc-quiz__opt {
 		display: flex;
 		align-items: center;
-		gap: 0.7rem;
+		gap: 0.75rem;
 		width: 100%;
-		padding: 0.65rem 0.85rem;
-		background: var(--kbc-bg-2);
-		border: 1px solid var(--kbc-line);
-		border-radius: var(--kbc-radius);
-		color: var(--kbc-text);
+		padding: 0.7rem 0.95rem;
+		background: var(--bg-2);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		color: var(--text);
 		font: inherit;
 		font-size: 0.93rem;
 		text-align: start;
 		cursor: pointer;
-		transition:
-			border-color 0.15s var(--kbc-ease),
-			background 0.15s var(--kbc-ease),
-			opacity 0.15s var(--kbc-ease);
+		transition: all 0.15s ease;
 	}
 
 	.kbc-quiz__opt:hover:not([aria-disabled='true']) {
-		border-color: var(--kbc-accent);
-		background: var(--kbc-bg-3);
+		border-color: var(--text-dim);
+		background: var(--bg-3);
 	}
 	.kbc-quiz__opt[aria-disabled='true'] {
 		cursor: default;
 	}
 	.kbc-quiz__opt:focus-visible {
-		outline: 2px solid var(--kbc-accent);
+		outline: 2px solid var(--text);
 		outline-offset: 2px;
 	}
 
@@ -221,11 +222,13 @@ const answers = questions.map((q) => q.answer);
 		place-items: center;
 		width: 1.45rem;
 		height: 1.45rem;
-		border: 1px solid var(--kbc-line);
-		border-radius: 6px;
+		border: 1px solid var(--line);
+		border-radius: 4px;
+		font-family: var(--sl-font-mono);
 		font-size: 0.72rem;
 		font-weight: 700;
-		color: var(--kbc-text-dim);
+		color: var(--text-dim);
+		background: var(--bg-0);
 	}
 
 	.kbc-quiz__text {
@@ -241,39 +244,39 @@ const answers = questions.map((q) => q.answer);
 
 	/* --- result states --- */
 	.kbc-quiz__opt.is-correct {
-		border-color: var(--kbc-green);
-		background: color-mix(in oklab, var(--kbc-green) 18%, var(--kbc-bg-2));
+		border-color: var(--green);
+		background: var(--bg-3);
 	}
 	.kbc-quiz__opt.is-correct .kbc-quiz__marker {
-		border-color: var(--kbc-green);
-		color: var(--kbc-green);
+		border-color: var(--green);
+		color: var(--green);
 	}
 	.kbc-quiz__opt.is-correct .kbc-quiz__icon::after {
 		content: '✓';
-		color: var(--kbc-green);
+		color: var(--green);
 	}
 
 	.kbc-quiz__opt.is-wrong {
-		border-color: var(--kbc-red);
-		background: color-mix(in oklab, var(--kbc-red) 18%, var(--kbc-bg-2));
+		border-color: var(--red);
+		background: var(--bg-3);
 	}
 	.kbc-quiz__opt.is-wrong .kbc-quiz__marker {
-		border-color: var(--kbc-red);
-		color: var(--kbc-red);
+		border-color: var(--red);
+		color: var(--red);
 	}
 	.kbc-quiz__opt.is-wrong .kbc-quiz__icon::after {
 		content: '✕';
-		color: var(--kbc-red);
+		color: var(--red);
 	}
 
 	.kbc-quiz__opt.is-answer {
-		border-color: var(--kbc-green);
+		border-color: var(--green);
 		border-style: dashed;
 		opacity: 1;
 	}
 	.kbc-quiz__opt.is-answer .kbc-quiz__icon::after {
 		content: '←';
-		color: var(--kbc-green);
+		color: var(--green);
 	}
 
 	.kbc-quiz__opt.is-muted:not(.is-answer) {
@@ -281,27 +284,27 @@ const answers = questions.map((q) => q.answer);
 	}
 
 	.kbc-quiz__explain {
-		margin-top: 0.7rem;
-		padding: 0.7rem 0.85rem;
-		background: var(--kbc-bg-2);
-		border-inline-start: 3px solid var(--kbc-accent);
-		border-radius: 0 var(--kbc-radius) var(--kbc-radius) 0;
-		color: var(--kbc-text-dim);
+		margin-top: 0.8rem;
+		padding: 0.75rem 0.9rem;
+		background: var(--bg-2);
+		border-inline-start: 2px solid var(--text);
+		border-radius: 0 var(--radius) var(--radius) 0;
+		color: var(--text-dim);
 		font-size: 0.88rem;
 		line-height: 1.6;
 	}
 	.kbc-quiz__explain strong {
-		color: var(--kbc-accent);
+		color: var(--text);
 	}
 
 	.kbc-quiz__score {
-		margin: 1.25rem 0 0;
-		padding-top: 0.9rem;
-		border-top: 1px solid var(--kbc-line);
-		font-weight: 600;
-		color: var(--kbc-text);
+		margin: 1.4rem 0 0;
+		padding-top: 1rem;
+		border-top: 1px dashed var(--line);
+		font-weight: 700;
+		color: var(--text);
 	}
 	.kbc-quiz__score.is-perfect {
-		color: var(--kbc-green);
+		color: var(--green);
 	}
 </style>

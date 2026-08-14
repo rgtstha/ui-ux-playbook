@@ -1,58 +1,51 @@
 /* ============================================================================
-   KBC UI/UX — MASTER PALETTE
+   MASTER PALETTE & THEME CONFIGURATION
    ----------------------------------------------------------------------------
-   Every colour on this site resolves from the block below. To re-skin the
-   whole thing, edit these ~20 lines and nothing else.
+   To re-skin the site, edit ONLY these 4 primary color properties.
+   Both light and dark themes share the exact same primary accent color.
    ========================================================================== */
 
 :root {
-	/* --- Figma brand accents --- */
-	--kbc-purple: #a259ff;
-	--kbc-blue: #1abcfe;
-	--kbc-green: #0acf83;
-	--kbc-red: #f24e1e;
-	--kbc-orange: #ff7262;
+	/* --- PRIMARY COLOR CONTROLS --- */
+	--accent: #058623; /* Main Brand Accent Color */
+	--bg: #121212;     /* Base Dark Canvas Background */
+	--text: #e6e6e6;   /* Primary Text Color */
+	--line: #333333;   /* Border & Hairline Divider Color */
 
-	/* --- Figma-desktop dark canvas ramp --- */
-	--kbc-bg-0: #141414;
-	/* page canvas  */
-	--kbc-bg-1: #1e1e1e;
-	/* panels       */
-	--kbc-bg-2: #2c2c2c;
-	/* raised cards */
-	--kbc-bg-3: #383838;
-	/* hover        */
-	--kbc-line: #444444;
-	--kbc-text: #e6e6e6;
-	--kbc-text-dim: #9b9b9b;
+	/* --- AUTOMATICALLY DERIVED SURFACES & TEXT --- */
+	--bg-0: var(--bg);
+	--bg-1: #18181b;
+	--bg-2: #222225;
+	--bg-3: #2a2a2e;
+	--text-dim: #a1a1aa;
 
-	/* --- Semantic roles --- */
-	--kbc-accent: var(--kbc-purple);
-	--kbc-ok: var(--kbc-green);
-	--kbc-warn: var(--kbc-orange);
-	--kbc-err: var(--kbc-red);
+	/* --- STATUS & ACCENT PALETTE --- */
+	--purple: var(--accent);
+	--blue: #38bdf8;
+	--green: #4ade80;
+	--red: #f87171;
+	--orange: #fb923c;
 
-	/* --- Shape & motion --- */
-	--kbc-radius: 10px;
-	--kbc-radius-lg: 16px;
-	--kbc-ease: cubic-bezier(0.2, 0, 0, 1);
+	--ok: var(--green);
+	--warn: var(--orange);
+	--err: var(--red);
 
-	--kbc-font: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+	/* --- SHAPE & MOTION --- */
+	--radius: 8px;
+	--radius-lg: 12px;
+	--ease: cubic-bezier(0.2, 0, 0, 1);
+	--font: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 /* ============================================================================
-   TYPOGRAPHY — Inter everywhere, per spec.
+   TYPOGRAPHY
    ========================================================================== */
 :root {
-	--sl-font: var(--kbc-font);
-
-	/* NOTE: Inter is proportional, so code blocks will not column-align.
-	   If that starts to bother you, this single line is the whole fix:
-	   --sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; */
-	--sl-font-mono: var(--kbc-font);
+	--sl-font: var(--font);
+	--sl-font-mono: var(--font);
 }
 
-/* Tabular figures + slashed zero claw back some legibility for code in Inter. */
+/* Tabular figures + slashed zero for code legibility in Inter */
 code,
 pre,
 kbd,
@@ -62,171 +55,152 @@ samp {
 }
 
 /* ============================================================================
-   DARK THEME (default) — map the palette onto Starlight's tokens.
+   DARK THEME (Default) — Map palette onto Starlight's tokens
    ========================================================================== */
 :root {
-	--sl-color-accent-low: color-mix(in oklab, var(--kbc-accent) 22%, black);
-	--sl-color-accent: var(--kbc-accent);
-	--sl-color-accent-high: color-mix(in oklab, var(--kbc-accent) 55%, white);
+	--sl-color-accent-low: color-mix(in oklab, var(--accent) 20%, black);
+	--sl-color-accent: var(--accent);
+	--sl-color-accent-high: color-mix(in oklab, var(--accent) 65%, white);
 
 	--sl-color-white: #ffffff;
-	--sl-color-gray-1: var(--kbc-text);
-	--sl-color-gray-2: #c9c9c9;
-	--sl-color-gray-3: var(--kbc-text-dim);
-	--sl-color-gray-4: #6b6b6b;
-	--sl-color-gray-5: var(--kbc-bg-3);
-	--sl-color-gray-6: var(--kbc-bg-2);
-	--sl-color-gray-7: #232323;
-	--sl-color-black: var(--kbc-bg-0);
+	--sl-color-gray-1: var(--text);
+	--sl-color-gray-2: #d4d4d8;
+	--sl-color-gray-3: var(--text-dim);
+	--sl-color-gray-4: #71717a;
+	--sl-color-gray-5: var(--bg-3);
+	--sl-color-gray-6: var(--bg-2);
+	--sl-color-gray-7: #18181b;
+	--sl-color-black: var(--bg-0);
 
-	--sl-color-bg: var(--kbc-bg-0);
-	--sl-color-bg-nav: var(--kbc-bg-1);
-	--sl-color-bg-sidebar: var(--kbc-bg-1);
-	--sl-color-bg-inline-code: var(--kbc-bg-2);
-	--sl-color-bg-accent: var(--kbc-accent);
+	--sl-color-bg: var(--bg-0);
+	--sl-color-bg-nav: var(--bg-0);
+	--sl-color-bg-sidebar: var(--bg-0);
+	--sl-color-bg-inline-code: var(--bg-2);
+	--sl-color-bg-accent: var(--accent);
 
-	--sl-color-hairline: var(--kbc-line);
-	--sl-color-hairline-light: var(--kbc-line);
-	--sl-color-hairline-shade: var(--kbc-bg-2);
+	--sl-color-hairline: var(--line);
+	--sl-color-hairline-light: var(--line);
+	--sl-color-hairline-shade: var(--bg-2);
 
-	--sl-color-text: var(--kbc-text);
-	--sl-color-text-accent: var(--kbc-accent);
-	--sl-color-text-invert: var(--kbc-bg-0);
+	--sl-color-text: var(--text);
+	--sl-color-text-accent: var(--sl-color-white);
+	--sl-color-text-invert: var(--bg-0);
 
-	--sl-color-green: var(--kbc-green);
-	--sl-color-green-low: color-mix(in oklab, var(--kbc-green) 25%, black);
-	--sl-color-green-high: color-mix(in oklab, var(--kbc-green) 60%, white);
-	--sl-color-orange: var(--kbc-orange);
-	--sl-color-orange-low: color-mix(in oklab, var(--kbc-orange) 25%, black);
-	--sl-color-orange-high: color-mix(in oklab, var(--kbc-orange) 60%, white);
-	--sl-color-red: var(--kbc-red);
-	--sl-color-red-low: color-mix(in oklab, var(--kbc-red) 25%, black);
-	--sl-color-red-high: color-mix(in oklab, var(--kbc-red) 60%, white);
-	--sl-color-blue: var(--kbc-blue);
-	--sl-color-blue-low: color-mix(in oklab, var(--kbc-blue) 25%, black);
-	--sl-color-blue-high: color-mix(in oklab, var(--kbc-blue) 60%, white);
-	--sl-color-purple: var(--kbc-purple);
-	--sl-color-purple-low: color-mix(in oklab, var(--kbc-purple) 25%, black);
-	--sl-color-purple-high: color-mix(in oklab, var(--kbc-purple) 60%, white);
+	--sl-color-green: var(--green);
+	--sl-color-green-low: color-mix(in oklab, var(--green) 25%, black);
+	--sl-color-green-high: color-mix(in oklab, var(--green) 60%, white);
+	--sl-color-orange: var(--orange);
+	--sl-color-orange-low: color-mix(in oklab, var(--orange) 25%, black);
+	--sl-color-orange-high: color-mix(in oklab, var(--orange) 60%, white);
+	--sl-color-red: var(--red);
+	--sl-color-red-low: color-mix(in oklab, var(--red) 25%, black);
+	--sl-color-red-high: color-mix(in oklab, var(--red) 60%, white);
+	--sl-color-blue: var(--blue);
+	--sl-color-blue-low: color-mix(in oklab, var(--blue) 25%, black);
+	--sl-color-blue-high: color-mix(in oklab, var(--blue) 60%, white);
+	--sl-color-purple: var(--purple);
+	--sl-color-purple-low: color-mix(in oklab, var(--purple) 25%, black);
+	--sl-color-purple-high: color-mix(in oklab, var(--purple) 60%, white);
 
-	--sl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-	--sl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
-	--sl-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
-}
+	/* Zero fuzzy drop shadows across all themes */
+	--sl-shadow-sm: none;
+	--sl-shadow-md: none;
+	--sl-shadow-lg: none;
 
-/* ============================================================================
-   LIGHT THEME (secondary) — Starlight sets :root[data-theme='light'].
-   ========================================================================== */
-:root[data-theme='light'] {
-	--kbc-bg-0: #ffffff;
-	--kbc-bg-1: #f7f7f8;
-	--kbc-bg-2: #eeeef0;
-	--kbc-bg-3: #e2e2e6;
-	--kbc-line: #d8d8dd;
-	--kbc-text: #1a1a1a;
-	--kbc-text-dim: #5a5a63;
-	--kbc-accent: #7b2ff7;
-	/* darkened for contrast on white */
-
-	--sl-color-white: #1a1a1a;
-	--sl-color-gray-1: #2a2a2a;
-	--sl-color-gray-2: #3d3d3d;
-	--sl-color-gray-3: var(--kbc-text-dim);
-	--sl-color-gray-4: #8b8b93;
-	--sl-color-gray-5: var(--kbc-bg-3);
-	--sl-color-gray-6: var(--kbc-bg-2);
-	--sl-color-gray-7: #fafafa;
-	--sl-color-black: #ffffff;
-
-	--sl-color-bg: var(--kbc-bg-0);
-	--sl-color-bg-nav: var(--kbc-bg-1);
-	--sl-color-bg-sidebar: var(--kbc-bg-1);
-	--sl-color-bg-inline-code: var(--kbc-bg-2);
-
-	--sl-color-text: var(--kbc-text);
-	--sl-color-text-invert: #ffffff;
-
-	--sl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
-	--sl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
-	--sl-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.12);
-}
-
-/* Slightly tighter, more "app-like" rhythm than Starlight's default. */
-:root {
-	--sl-text-h1: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+	--sl-text-h1: clamp(2.2rem, 1.8rem + 2vw, 3rem);
 	--sl-nav-height: 3.75rem;
 }
 
 /* ============================================================================
-   RIGHT SIDEBAR ("On this page") — narrower than Starlight's default.
-   ----------------------------------------------------------------------------
-   Starlight sizes BOTH sidebars from --sl-sidebar-width (18.75rem), so the ToC
-   gets its own token here. Change --kbc-toc-width and nothing else; the rules
-   below re-derive every measurement Starlight ties to that width.
+   LIGHT THEME (Shares primary --accent with dark mode)
+   ========================================================================== */
+:root[data-theme='light'] {
+	--bg: #ffffff;
+	--text: #18181b;
+	--line: #e4e4e7;
 
-   THE CENTRING TRAP: Starlight centres the content column in whatever is left
-   over — gap = (available - content - toc) / 2 — so naively shrinking the ToC
-   hands half the reclaimed space to the LEFT gap and shoves the content right.
-   The fix is to hold (content slot + toc) constant at Starlight's original
-   45 + 18.75 = 63.75rem. The leftover never changes, so neither does the gap:
-   the content column absorbs exactly what the ToC gives up, in place.
+	--bg-0: var(--bg);
+	--bg-1: #fafafa;
+	--bg-2: #f4f4f5;
+	--bg-3: #e4e4e7;
+	--text-dim: #71717a;
 
-   Scoped to 72rem — the breakpoint where the ToC becomes a column at all.
-   Below it, Starlight's mobile ToC is untouched.
+	--sl-color-white: #09090b;
+	--sl-color-gray-1: var(--text);
+	--sl-color-gray-2: #27272a;
+	--sl-color-gray-3: var(--text-dim);
+	--sl-color-gray-4: #a1a1aa;
+	--sl-color-gray-5: var(--bg-3);
+	--sl-color-gray-6: var(--bg-2);
+	--sl-color-gray-7: #fafafa;
+	--sl-color-black: #ffffff;
+
+	--sl-color-accent-low: color-mix(in oklab, var(--accent) 12%, white);
+	--sl-color-accent: var(--accent);
+	--sl-color-accent-high: color-mix(in oklab, var(--accent) 75%, black);
+
+	--sl-color-bg: var(--bg-0);
+	--sl-color-bg-nav: var(--bg-0);
+	--sl-color-bg-sidebar: var(--bg-0);
+	--sl-color-bg-inline-code: var(--bg-2);
+	--sl-color-bg-accent: var(--accent);
+
+	--sl-color-text: var(--text);
+	--sl-color-text-accent: var(--sl-color-white);
+	--sl-color-text-invert: #ffffff;
+
+	--sl-shadow-sm: none;
+	--sl-shadow-md: none;
+	--sl-shadow-lg: none;
+}
+
+/* ============================================================================
+   RIGHT SIDEBAR ("On this page") & LAYOUT FIXES
    ========================================================================== */
 :root {
-	/* The only two dials here. */
-	--kbc-toc-width: 12rem;
-	--kbc-measure-max: 50rem;
-	/* cap, so prose doesn't run to 53.75rem */
+	--toc-width: 22rem;
+	--measure-max: 60rem;
 }
 
 @media (min-width: 72rem) {
-	:root[data-has-sidebar][data-has-toc] {
-		/* The slot the layout reserves for content — deliberately NOT the same
-		   thing as the visible measure below. Slot + ToC is pinned to 63.75rem,
-		   which is the whole trick: it is what keeps the left gap fixed. */
-		--sl-content-width: calc(45rem + 18.75rem - var(--kbc-toc-width));
-
-		/* Whatever the slot won that the measure cap won't spend. */
-		--kbc-content-slack: max(0rem, var(--sl-content-width) - var(--kbc-measure-max));
-	}
-
-	:root[data-has-toc] {
-		--__toc-width: var(--kbc-toc-width);
-	}
-
-	.right-sidebar-container {
-		width: max(var(--kbc-toc-width),
-				calc(var(--kbc-toc-width) + (100% - var(--sl-content-width) - var(--kbc-toc-width)) / 2));
+	:root[data-has-sidebar] {
+		--sl-content-margin-inline: 0 auto;
 	}
 
 	[data-has-sidebar][data-has-toc] .main-pane {
-		width: min(calc(100% - var(--kbc-toc-width)),
-				calc(var(--sl-content-width) + (100% - var(--sl-content-width) - var(--kbc-toc-width)) / 2));
-
-		/* Starlight right-aligns the content in its slot (`auto 0`). Spending the
-		   slack as a right margin instead keeps the LEFT edge where it was and
-		   pools the remainder between the content and the ToC rule. */
-		--sl-content-margin-inline: auto var(--kbc-content-slack);
+		width: calc(100% - var(--toc-width)) !important;
+		flex-grow: 1 !important;
+		min-width: 0 !important;
+		padding-inline: 2.5rem 2rem !important;
+		--sl-content-margin-inline: 0 auto;
 	}
 
-	/* Cap the readable measure. Falls back to the slot when the slot is the
-	   smaller of the two, i.e. whenever --kbc-toc-width >= 13.75rem. */
-	[data-has-sidebar][data-has-toc] .content-panel .sl-container {
-		max-width: min(var(--sl-content-width), var(--kbc-measure-max));
+	[data-has-sidebar]:not([data-has-toc]) .main-pane {
+		width: 100% !important;
+		padding-inline: 2.5rem 2rem !important;
+		--sl-content-margin-inline: 0 auto;
 	}
 
-	/* Starlight caps this with a magic-number formula off --sl-sidebar-width;
-	   the column is already the constraint, so just fill it. */
+	[data-has-sidebar] .content-panel .sl-container {
+		margin-inline: 0 !important;
+		max-width: var(--measure-max) !important;
+		width: 100% !important;
+	}
+
+	.right-sidebar-container {
+		width: var(--toc-width) !important;
+		min-width: var(--toc-width) !important;
+		flex-shrink: 0 !important;
+	}
+
 	.right-sidebar-panel .sl-container {
-		width: calc(var(--kbc-toc-width));
-		max-width: 100%;
+		width: var(--toc-width) !important;
+		max-width: 100% !important;
+		padding-inline: 1.25rem 1rem !important;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-
 	*,
 	*::before,
 	*::after {

@@ -1,0 +1,283 @@
+---
+// InteractiveCanvas.astro - Open UI Studio Workbench (No Container Box)
+---
+
+<div class="ux-open-workbench" id="ux-studio-workbench">
+  <!-- Open Header Bar -->
+  <div class="ux-workbench-header">
+    <div class="ux-workbench-identity">
+      <span class="ux-studio-symbol">✦</span>
+      <span class="ux-workbench-name">UI/UX STUDIO WORKBENCH</span>
+      <span class="ux-workbench-spec">SCALE & COLOR TOKEN INSPECTOR</span>
+    </div>
+
+    <div class="ux-workbench-stats">
+      <span class="ux-spec-badge">SCALE: <strong id="ux-live-scale">100%</strong></span>
+      <span class="ux-spec-badge">GRID: <strong>8px SNAP</strong></span>
+      <span class="ux-spec-badge">TOOL: <strong id="ux-live-tool">SELECT (V)</strong></span>
+    </div>
+  </div>
+
+  <!-- Open Canvas Area -->
+  <div class="ux-workbench-canvas">
+    <!-- Floating Paint Brush & Color Swatches -->
+    <div class="ux-open-inspector">
+      <div class="ux-swatch-row">
+        <span class="ux-swatch-label">🖌️ PAINT BRUSH TOKENS:</span>
+        <div class="ux-swatches">
+          <div class="ux-swatch-item">
+            <span class="ux-swatch-dot" style="background: var(--bg-0);"></span>
+            <span>--bg-canvas</span>
+          </div>
+          <div class="ux-swatch-item">
+            <span class="ux-swatch-dot" style="background: var(--bg-1);"></span>
+            <span>--bg-surface</span>
+          </div>
+          <div class="ux-swatch-item">
+            <span class="ux-swatch-dot" style="background: var(--line);"></span>
+            <span>--border-line</span>
+          </div>
+          <div class="ux-swatch-item">
+            <span class="ux-swatch-dot" style="background: var(--text);"></span>
+            <span>--text-main</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ux-tokens-row">
+        <span class="ux-token-chip">STROKE: <code>1px solid</code></span>
+        <span class="ux-token-chip">RADIUS: <code>var(--radius-lg)</code></span>
+        <span class="ux-token-chip">FONT: <code>Inter 16px / 1.5</code></span>
+      </div>
+    </div>
+
+    <!-- Open Layout Columns (No Boxes) -->
+    <div class="ux-open-grid">
+      <div class="ux-grid-column">
+        <div class="ux-col-num">01 // SCALE TOOL</div>
+        <h4 class="ux-col-title">Layout Scale Grid</h4>
+        <p class="ux-col-text">Master 8pt spatial scales, fluid viewport container bounds, and typographic baseline grids.</p>
+        <div class="ux-col-spec">w: 340px • gap: 32px</div>
+      </div>
+
+      <div class="ux-grid-column">
+        <div class="ux-col-num">02 // PAINT BRUSH</div>
+        <h4 class="ux-col-title">Color System Tokens</h4>
+        <p class="ux-col-text">Define high-contrast, accessible dark/light canvas palettes with WCAG AA compliance.</p>
+        <div class="ux-col-spec">contrast: 14.5:1 • WCAG AAA</div>
+      </div>
+
+      <div class="ux-grid-column">
+        <div class="ux-col-num">03 // MEASUREMENT RULER</div>
+        <h4 class="ux-col-title">Redline Specifications</h4>
+        <p class="ux-col-text">Inspect precise element dimensions, padding scales, and component margin callouts.</p>
+        <div class="ux-col-spec">padding: 24px • radius: 10px</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ux-open-workbench {
+    margin-top: 1rem;
+    margin-bottom: 4rem;
+  }
+
+  .ux-workbench-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--sl-font-mono);
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .ux-workbench-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .ux-studio-symbol {
+    opacity: 0.7;
+  }
+
+  .ux-workbench-spec {
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+
+  .ux-workbench-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ux-spec-badge {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: transparent;
+  }
+
+  .ux-workbench-canvas {
+    padding-top: 2rem;
+  }
+
+  .ux-open-inspector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px dashed var(--line);
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .ux-swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .ux-swatch-label {
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-dim);
+  }
+
+  .ux-swatches {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .ux-swatch-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.73rem;
+    color: var(--text);
+  }
+
+  .ux-swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    display: inline-block;
+  }
+
+  .ux-tokens-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .ux-token-chip {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    padding: 0.18rem 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
+  .ux-open-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+  }
+
+  .ux-grid-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ux-col-num {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .ux-col-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 !important;
+  }
+
+  .ux-col-text {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0 !important;
+  }
+
+  .ux-col-spec {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 0.8rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--line);
+    opacity: 0.7;
+  }
+
+  @media (max-width: 768px) {
+    .ux-open-grid {
+      gap: 2rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toolBtns = document.querySelectorAll('.ux-tool-btn');
+    const liveToolLabel = document.getElementById('ux-live-tool');
+    const liveScaleLabel = document.getElementById('ux-live-scale');
+
+    const toolNames = {
+      select: 'SELECT (V)',
+      scale: 'SCALE (K)',
+      brush: 'PAINT BRUSH (B)',
+      frame: 'FRAME (F)',
+      ruler: 'RULER (R)'
+    };
+
+    toolBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        toolBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const toolKey = btn.getAttribute('data-tool');
+
+        if (liveToolLabel && toolNames[toolKey]) {
+          liveToolLabel.textContent = toolNames[toolKey];
+        }
+
+        if (toolKey === 'scale' && liveScaleLabel) {
+          liveScaleLabel.textContent = '125% [SCALED]';
+        } else if (liveScaleLabel) {
+          liveScaleLabel.textContent = '100%';
+        }
+      });
+    });
+  });
+</script>

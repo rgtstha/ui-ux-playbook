@@ -28,31 +28,19 @@
 	position: relative;
 }
 
-/* A soft Figma-purple wash behind the hero, dark-canvas friendly. */
+/* Crisp design canvas grid background behind hero instead of gradients/glows. */
 .page .hero::before {
 	content: '';
 	position: absolute;
-	inset: -20% -10% auto -10%;
-	height: 130%;
+	inset: -10% -5% auto -5%;
+	height: 120%;
 	pointer-events: none;
 	z-index: -1;
-	background:
-		radial-gradient(
-			55% 60% at 20% 15%,
-			color-mix(in oklab, var(--kbc-purple) 20%, transparent),
-			transparent 70%
-		),
-		radial-gradient(
-			45% 55% at 85% 25%,
-			color-mix(in oklab, var(--kbc-green) 14%, transparent),
-			transparent 70%
-		),
-		radial-gradient(
-			40% 50% at 60% 90%,
-			color-mix(in oklab, var(--kbc-orange) 12%, transparent),
-			transparent 70%
-		);
-	filter: blur(8px);
+	background-image: radial-gradient(var(--line) 1px, transparent 1px);
+	background-size: 24px 24px;
+	opacity: 0.35;
+	mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+	-webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
 }
 
 .hero h1 {
@@ -60,7 +48,7 @@
 }
 
 .hero .tagline {
-	color: var(--kbc-text-dim);
+	color: var(--text-dim);
 	max-width: 46ch;
 }
 
@@ -69,112 +57,218 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
-	margin-bottom: 0.9rem;
-	padding: 0.32rem 0.8rem;
-	border: 1px solid var(--kbc-line);
+	margin-bottom: 1.2rem;
+	padding: 0.35rem 0.85rem;
+	border: 1px solid var(--line);
 	border-radius: 999px;
-	background: color-mix(in oklab, var(--kbc-accent) 10%, transparent);
-	color: var(--kbc-text);
+	background: var(--bg-1);
+	color: var(--text);
 	font-size: 0.8rem;
 	font-weight: 600;
-	letter-spacing: 0.01em;
+	letter-spacing: 0.02em;
+	font-mono: tabular-nums;
 }
 .kbc-eyebrow::before {
 	content: '';
-	width: 7px;
-	height: 7px;
+	width: 6px;
+	height: 6px;
 	border-radius: 50%;
-	background: var(--kbc-green);
-	box-shadow: 0 0 0 3px color-mix(in oklab, var(--kbc-green) 25%, transparent);
+	background: var(--text);
+	opacity: 0.7;
 }
 
-/* --- Cards ---------------------------------------------------------------- */
-.card {
-	background: var(--kbc-bg-1);
-	border: 1px solid var(--kbc-line);
-	border-radius: var(--kbc-radius-lg);
+/* --- Cards & LinkCards --------------------------------------------------- */
+.card,
+.link-card {
+	background: var(--bg-1);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	box-shadow: none !important;
 	transition:
-		border-color 0.18s var(--kbc-ease),
-		transform 0.18s var(--kbc-ease);
+		border-color 0.18s var(--ease),
+		transform 0.18s var(--ease);
 }
-.card:hover {
-	border-color: color-mix(in oklab, var(--kbc-accent) 55%, var(--kbc-line));
+.card:hover,
+.link-card:hover {
+	border-color: var(--text-dim);
+	background: var(--bg-2);
 	transform: translateY(-2px);
 }
-.card .icon {
-	color: var(--kbc-accent);
+.card .icon,
+.link-card .icon {
+	color: var(--text);
 }
 
-/* Rotate the accent across a CardGrid so it reads as Figma's palette. */
-.card-grid > :nth-child(4n + 2) .icon {
-	color: var(--kbc-green);
-}
-.card-grid > :nth-child(4n + 3) .icon {
-	color: var(--kbc-orange);
-}
-.card-grid > :nth-child(4n + 4) .icon {
-	color: var(--kbc-blue);
+/* --- Global Prose & Documentation Typography Polish ----------------------- */
+.sl-markdown-content {
+	line-height: 1.75;
+	font-size: 1.02rem;
+	color: var(--text);
 }
 
-/* --- Prose polish --------------------------------------------------------- */
-.sl-markdown-content :is(h2, h3) {
-	letter-spacing: -0.012em;
+.sl-markdown-content :is(h1) {
+	font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 1.15;
+	margin-top: 1rem;
+	margin-bottom: 2rem;
+	color: var(--text);
 }
 
 .sl-markdown-content :is(h2) {
-	padding-bottom: 0.3em;
-	border-bottom: 1px solid var(--kbc-line);
+	font-size: clamp(1.5rem, 2.5vw, 2rem);
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	margin-top: 3.5rem;
+	margin-bottom: 1.4rem;
+	padding-bottom: 0.6rem;
+	border-bottom: 1px dashed var(--line);
+	color: var(--text);
 }
 
-/* Screenshots read better with a frame on a dark canvas. */
-.sl-markdown-content img {
-	border-radius: var(--kbc-radius);
-	border: 1px solid var(--kbc-line);
-	background: var(--kbc-bg-1);
+.sl-markdown-content :is(h3) {
+	font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+	font-weight: 700;
+	letter-spacing: -0.018em;
+	margin-top: 2.5rem;
+	margin-bottom: 1.1rem;
+	color: var(--text);
 }
 
+.sl-markdown-content :is(h4) {
+	font-size: 1.1rem;
+	font-weight: 600;
+	letter-spacing: -0.012em;
+	margin-top: 2rem;
+	margin-bottom: 0.8rem;
+	color: var(--text);
+}
+
+.sl-markdown-content :is(p) {
+	margin-bottom: 1.6rem;
+	color: var(--text);
+}
+
+.sl-markdown-content :is(ul, ol) {
+	margin-top: 0.5rem;
+	margin-bottom: 1.8rem;
+	padding-left: 1.4rem;
+}
+
+.sl-markdown-content li {
+	margin-bottom: 0.6rem;
+	line-height: 1.7;
+}
+
+.sl-markdown-content hr {
+	border: 0;
+	border-top: 1px dashed var(--line);
+	margin: 3.8rem 0;
+}
+
+/* Code Blocks & Tables ---------------------------------------------------- */
+.sl-markdown-content pre {
+	border: 1px solid var(--line) !important;
+	border-radius: var(--radius-lg) !important;
+	background: var(--bg-1) !important;
+	padding: 1.25rem 1.5rem !important;
+	margin: 2.2rem 0 !important;
+	box-shadow: none !important;
+}
+
+.sl-markdown-content table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	overflow: hidden;
+	margin: 2.5rem 0;
+	font-size: 0.94rem;
+}
+
+.sl-markdown-content th {
+	background: var(--bg-1);
+	border-bottom: 1px solid var(--line);
+	font-family: var(--sl-font-mono);
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	padding: 0.8rem 1.1rem;
+	color: var(--text);
+	text-align: left;
+}
+
+.sl-markdown-content td {
+	border-bottom: 1px solid var(--line);
+	padding: 0.8rem 1.1rem;
+	color: var(--text);
+}
+
+.sl-markdown-content tr:last-child td {
+	border-bottom: 0;
+}
+
+/* Blockquotes ------------------------------------------------------------- */
 .sl-markdown-content blockquote {
-	border-inline-start-color: var(--kbc-accent);
+	border: 0;
+	border-inline-start: 2px solid var(--text);
+	background: var(--bg-1);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	padding: 1.1rem 1.5rem;
+	margin: 2.2rem 0;
+	font-style: italic;
+	color: var(--text);
 }
 
-/* Starlight <Steps> — tint the step numbers with the brand accent. */
+.sl-markdown-content blockquote p {
+	margin-bottom: 0;
+}
+
+/* Screenshots / Media Frame ----------------------------------------------- */
+.sl-markdown-content img {
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--line);
+	background: var(--bg-1);
+	margin: 2rem 0;
+}
+
+/* Starlight <Steps> ------------------------------------------------------- */
 .sl-steps > li::before {
-	background: color-mix(in oklab, var(--kbc-accent) 22%, var(--kbc-bg-2)) !important;
-	border-color: color-mix(in oklab, var(--kbc-accent) 45%, transparent) !important;
-	color: var(--sl-color-white) !important;
+	background: var(--bg-2) !important;
+	border: 1px solid var(--line) !important;
+	color: var(--text) !important;
+	font-weight: 700;
 }
 
 /* --- Keyboard keys -------------------------------------------------------- */
 kbd {
 	display: inline-block;
 	min-width: 1.7em;
-	padding: 0.16em 0.46em;
-	border: 1px solid var(--kbc-line);
-	border-bottom-width: 2px;
-	border-radius: 6px;
-	background: var(--kbc-bg-2);
-	color: var(--kbc-text);
-	font-size: 0.86em;
+	padding: 0.18em 0.5em;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	background: var(--bg-2);
+	color: var(--text);
+	font-family: var(--sl-font-mono);
+	font-size: 0.84em;
 	font-weight: 600;
-	line-height: 1.5;
+	line-height: 1.4;
 	text-align: center;
 	white-space: nowrap;
 }
 
-/* --- macOS ⇄ Windows shortcut switching ----------------------------------
-   <Shortcut> and <ShortcutTable> render BOTH variants; this hides one based
-   on the `data-os` attribute that Head.astro stamps on <html> before paint.
-   Flipping that one attribute switches every shortcut on the page at once. */
+/* --- macOS ⇄ Windows shortcut switching ---------------------------------- */
 :root[data-os='mac'] .kbc-sc__win,
 :root[data-os='win'] .kbc-sc__mac {
 	display: none;
 }
-/* Fallback for the no-JS case, where data-os is never set. */
 :root:not([data-os]) .kbc-sc__mac {
 	display: none;
 }
 
-/* --- starlight-image-zoom, themed to the dark canvas ---------------------- */
+/* --- starlight-image-zoom ------------------------------------------------ */
 .starlight-image-zoom-dialog {
 	background: transparent;
 	border: 0;
@@ -182,12 +276,380 @@ kbd {
 	max-height: 100vh;
 }
 .starlight-image-zoom-dialog::backdrop {
-	background: color-mix(in oklab, var(--kbc-bg-0) 93%, black);
+	background: color-mix(in oklab, var(--bg-0) 95%, black);
 	backdrop-filter: blur(3px);
 }
 .starlight-image-zoom-dialog img {
-	border-radius: var(--kbc-radius);
+	border-radius: var(--radius-lg);
 }
 .starlight-image-zoom-control {
-	color: var(--kbc-text);
+	color: var(--text);
 }
+
+/* --- Unboxed Starlight <Aside> Callouts ---------------------------------- */
+.starlight-aside {
+	position: relative;
+	margin: 2.2rem 0;
+	padding: 1.2rem 1.4rem;
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--line);
+	border-inline-start: 3px solid var(--aside-accent, var(--text));
+	background: var(--bg-1);
+	box-shadow: none !important;
+	overflow: hidden;
+}
+
+.starlight-aside__title {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin-bottom: 0.5rem;
+	font-size: 0.94rem;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	color: var(--text) !important;
+}
+
+.starlight-aside__title svg,
+.starlight-aside__icon {
+	width: 1.25em;
+	height: 1.25em;
+	flex-shrink: 0;
+	fill: stroke;
+	color: var(--aside-accent, var(--text)) !important;
+}
+
+.starlight-aside__content {
+	font-size: 0.95rem;
+	line-height: 1.65;
+	color: var(--text);
+}
+
+.starlight-aside__content > :first-child {
+	margin-top: 0;
+}
+.starlight-aside__content > :last-child {
+	margin-bottom: 0;
+}
+
+.starlight-aside--note { --aside-accent: var(--blue); }
+.starlight-aside--tip { --aside-accent: var(--green); }
+.starlight-aside--caution { --aside-accent: var(--orange); }
+.starlight-aside--danger { --aside-accent: var(--red); }
+
+/* ============================================================================
+   UI/UX STUDIO WORKBENCH & CRAFT TOOLS (Scale, Paint Brush, Ruler, Dock)
+   ========================================================================== */
+
+/* --- Breathing Spaces & Layout Dividers ----------------------------------- */
+.ux-section-spacer {
+	margin-top: 4.5rem;
+	margin-bottom: 3.5rem;
+	padding-top: 2rem;
+	border-top: 1px dashed var(--line);
+	position: relative;
+}
+
+.ux-section-spacer::before {
+	content: attr(data-label);
+	position: absolute;
+	top: -0.65rem;
+	left: 2rem;
+	background: var(--bg-0);
+	padding: 0 0.6rem;
+	font-family: var(--sl-font-mono);
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--text-dim);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+/* --- Ruler / Scale Tool Overlay ------------------------------------------- */
+.ux-ruler-bar-horizontal {
+	display: flex;
+	align-items: flex-end;
+	height: 24px;
+	background: var(--bg-1);
+	border-bottom: 1px solid var(--line);
+	font-family: var(--sl-font-mono);
+	font-size: 0.65rem;
+	color: var(--text-dim);
+	user-select: none;
+	overflow: hidden;
+	position: relative;
+}
+
+.ux-ruler-ticks {
+	display: flex;
+	width: 100%;
+	justify-content: space-between;
+	padding: 0 1rem;
+}
+
+.ux-ruler-tick {
+	position: relative;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	padding-bottom: 2px;
+}
+
+.ux-ruler-tick::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 1px;
+	height: 8px;
+	background: var(--line);
+}
+
+.ux-ruler-tick.major::before {
+	height: 14px;
+	background: var(--text-dim);
+}
+
+/* --- Design Tool Dock ----------------------------------------------------- */
+.ux-tool-dock {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.35rem;
+	background: var(--bg-1);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	box-shadow: none;
+	user-select: none;
+}
+
+.ux-tool-btn {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.45rem 0.75rem;
+	border: 1px solid transparent;
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--text-dim);
+	font-size: 0.82rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.ux-tool-btn:hover {
+	background: var(--bg-2);
+	color: var(--text);
+	border-color: var(--line);
+}
+
+.ux-tool-btn.active {
+	background: var(--bg-3);
+	color: var(--text);
+	border-color: var(--text-dim);
+	font-weight: 600;
+}
+
+.ux-tool-shortcut {
+	font-family: var(--sl-font-mono);
+	font-size: 0.7rem;
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	background: var(--bg-0);
+	border: 1px solid var(--line);
+	opacity: 0.75;
+}
+
+/* --- Bounding Box / Corner Resize Handles --------------------------------- */
+.ux-artboard-frame {
+	position: relative;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--bg-1);
+	padding: 2rem;
+	transition: border-color 0.2s ease;
+}
+
+.ux-artboard-frame:hover {
+	border-color: var(--text-dim);
+}
+
+.ux-artboard-badge {
+	position: absolute;
+	top: -0.85rem;
+	left: 1.2rem;
+	background: var(--bg-0);
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	padding: 0.15rem 0.5rem;
+	font-family: var(--sl-font-mono);
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--text);
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.ux-corner-handle {
+	position: absolute;
+	width: 7px;
+	height: 7px;
+	background: var(--bg-0);
+	border: 1px solid var(--text-dim);
+}
+
+.ux-corner-handle.top-left { top: -4px; left: -4px; cursor: nwse-resize; }
+.ux-corner-handle.top-right { top: -4px; right: -4px; cursor: nesw-resize; }
+.ux-corner-handle.bottom-left { bottom: -4px; left: -4px; cursor: nesw-resize; }
+.ux-corner-handle.bottom-right { bottom: -4px; right: -4px; cursor: nwse-resize; }
+
+/* --- Paint Brush / Swatch Inspector -------------------------------------- */
+.ux-brush-swatch-group {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.ux-swatch {
+	width: 18px;
+	height: 18px;
+	border-radius: 4px;
+	border: 1px solid var(--line);
+	display: inline-block;
+}
+
+.ux-spec-callout {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-family: var(--sl-font-mono);
+	font-size: 0.75rem;
+	color: var(--text-dim);
+	padding: 0.2rem 0.45rem;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: var(--bg-0);
+}
+
+/* ============================================================================
+   STARLIGHT NAV, SIDEBAR & PAGE CONTAINER REFINEMENTS
+   ========================================================================== */
+
+/* Navbar Header ----------------------------------------------------------- */
+header.header {
+	border-bottom: 1px solid var(--line) !important;
+	background: var(--bg-0) !important;
+	backdrop-filter: blur(8px);
+}
+
+.site-title {
+	font-weight: 800 !important;
+	letter-spacing: -0.02em !important;
+	font-size: 1.15rem !important;
+	color: var(--text) !important;
+}
+
+/* Sidebar Navigation ------------------------------------------------------ */
+nav.sidebar {
+	border-inline-end: 1px solid var(--line) !important;
+	padding-top: 1.5rem !important;
+}
+
+.sidebar-content a {
+	border-radius: 6px !important;
+	padding: 0.42rem 0.75rem !important;
+	font-size: 0.9rem !important;
+	color: var(--text-dim) !important;
+	transition: all 0.15s ease !important;
+}
+
+.sidebar-content a:hover {
+	color: var(--text) !important;
+	background: var(--bg-2) !important;
+}
+
+.sidebar-content a[aria-current='page'] {
+	color: var(--text) !important;
+	font-weight: 700 !important;
+	background: var(--bg-2) !important;
+	border-inline-start: 2px solid var(--text) !important;
+	border-radius: 0 6px 6px 0 !important;
+}
+
+.sidebar-group .group-label {
+	font-family: var(--sl-font-mono);
+	font-size: 0.73rem !important;
+	font-weight: 700 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+	color: var(--text-dim) !important;
+	margin-bottom: 0.5rem !important;
+}
+
+/* Right TOC Sidebar ------------------------------------------------------- */
+.right-sidebar-container {
+	border-inline-start: 1px dashed var(--line) !important;
+}
+
+.right-sidebar a {
+	font-size: 0.78rem !important;
+	line-height: 1.45 !important;
+	letter-spacing: -0.012em !important;
+	color: var(--text-dim) !important;
+	padding: 0.22rem 0 !important;
+}
+
+.right-sidebar a:hover,
+.right-sidebar a[aria-current='true'] {
+	color: var(--text) !important;
+	font-weight: 600 !important;
+}
+
+/* Content Container & Breathing Room -------------------------------------- */
+.content-panel:has(.sl-container:empty) {
+	display: none !important;
+}
+
+.content-panel + .content-panel {
+	border-top: 0 !important;
+}
+
+.main-pane {
+	padding-top: 2rem !important;
+	padding-bottom: 5rem !important;
+}
+
+
+/* Pagination Links (Prev / Next) ------------------------------------------- */
+.pagination-links a {
+	border: 1px solid var(--line) !important;
+	border-radius: var(--radius-lg) !important;
+	background: var(--bg-1) !important;
+	padding: 1rem 1.25rem !important;
+	box-shadow: none !important;
+	transition: all 0.18s ease !important;
+}
+
+.pagination-links a:hover {
+	border-color: var(--text-dim) !important;
+	background: var(--bg-2) !important;
+}
+
+.pagination-links .link-title {
+	font-weight: 700 !important;
+	color: var(--text) !important;
+}
+
+.pagination-links .link-direction {
+	font-family: var(--sl-font-mono);
+	font-size: 0.72rem !important;
+	color: var(--text-dim) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+

@@ -1,0 +1,212 @@
+---
+// HomeHero.astro
+---
+
+<section class="ux-open-hero">
+  <div class="ux-hero-body">
+    <!-- Eyebrow & Spec Badge -->
+    <div class="ux-hero-meta">
+      <div class="kbc-eyebrow">
+        <span>BCA 155</span>
+        <span style="opacity: 0.3;">/</span>
+        <span>UI/UX Design • BCA 2nd Semester</span>
+      </div>
+      <span class="ux-floating-spec">w: 720px • padding: 64px</span>
+    </div>
+
+    <!-- Title with Floating Design Cursor -->
+    <div class="ux-title-wrapper">
+      <h1 class="ux-hero-title">
+        UI/UX Design Studio
+      </h1>
+      <div class="ux-floating-cursor" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 3l7 18 3-7 7-3L3 3z"></path>
+        </svg>
+        <span class="ux-cursor-badge">Design Student</span>
+      </div>
+    </div>
+
+    <p class="ux-hero-description">
+      Master interface craft, human-centered design principles, and hands-on Figma with precision tools, layout grids, and clean visual typography.
+    </p>
+
+    <!-- Open Action Controls -->
+    <div class="ux-hero-actions">
+      <a href="/start/syllabus/" class="ux-action-btn primary">
+        <span>Start Reading</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+
+      <a href="/figma/01-create-first-design-file-copy/" class="ux-action-btn secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path>
+          <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path>
+          <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path>
+          <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path>
+          <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path>
+        </svg>
+        <span>Figma Tutorials</span>
+      </a>
+
+      <a href="/start/overview/" class="ux-action-btn ghost">
+        <span>Course Overview</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ux-open-hero {
+    padding-top: 1rem;
+    padding-bottom: 4rem;
+  }
+
+  .ux-hero-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ux-hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .ux-floating-spec {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    opacity: 0.7;
+  }
+
+  .ux-title-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ux-hero-title {
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--text);
+    margin-bottom: 1.4rem;
+  }
+
+  .ux-floating-cursor {
+    position: absolute;
+    top: -0.5rem;
+    right: -5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text);
+    pointer-events: none;
+  }
+
+  .ux-cursor-badge {
+    font-family: var(--sl-font-mono);
+    font-size: 0.65rem;
+    background: var(--text);
+    color: var(--bg-0);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .ux-hero-description {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    line-height: 1.6;
+    color: var(--text-dim);
+    max-width: 56ch;
+    margin-bottom: 3rem;
+  }
+
+  .ux-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .ux-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.18s ease;
+  }
+
+  .ux-action-btn.primary {
+    background: var(--text);
+    color: var(--bg-0) !important;
+    border: 1px solid var(--text);
+  }
+
+  .ux-action-btn.primary:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  .ux-action-btn.secondary {
+    background: transparent;
+    color: var(--text) !important;
+    border: 1px solid var(--line);
+  }
+
+  .ux-action-btn.secondary:hover {
+    border-color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  .ux-action-btn.ghost {
+    background: transparent;
+    color: var(--text-dim) !important;
+    border: 1px solid transparent;
+  }
+
+  .ux-action-btn.ghost:hover {
+    color: var(--text) !important;
+    text-decoration: underline !important;
+  }
+
+  .ux-hero-dock-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--line);
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .ux-dock-label {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 768px) {
+    .ux-floating-cursor, .ux-floating-spec {
+      display: none;
+    }
+    .ux-action-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

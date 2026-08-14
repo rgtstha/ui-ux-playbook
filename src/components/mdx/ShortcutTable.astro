@@ -101,9 +101,9 @@ const keys = (value: string) => value.trim().split(/\s+/);
 	.kbc-scs {
 		display: block;
 		margin: 1.75rem 0;
-		border: 1px solid var(--kbc-line);
-		border-radius: var(--kbc-radius-lg);
-		background: var(--kbc-bg-1);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--bg-1);
 		overflow: hidden;
 	}
 
@@ -114,7 +114,7 @@ const keys = (value: string) => value.trim().split(/\s+/);
 		align-items: center;
 		justify-content: space-between;
 		padding: 0.85rem 1rem;
-		border-bottom: 1px solid var(--kbc-line);
+		border-bottom: 1px solid var(--line);
 	}
 	.kbc-scs__head h3 {
 		margin: 0;
@@ -125,9 +125,9 @@ const keys = (value: string) => value.trim().split(/\s+/);
 	.kbc-scs__toggle {
 		display: inline-flex;
 		padding: 2px;
-		border: 1px solid var(--kbc-line);
+		border: 1px solid var(--line);
 		border-radius: 999px;
-		background: var(--kbc-bg-0);
+		background: var(--bg-0);
 	}
 
 	.kbc-scs__btn {
@@ -135,21 +135,21 @@ const keys = (value: string) => value.trim().split(/\s+/);
 		border: 0;
 		border-radius: 999px;
 		background: transparent;
-		color: var(--kbc-text-dim);
+		color: var(--text-dim);
 		font: inherit;
 		font-size: 0.8rem;
 		font-weight: 600;
 		cursor: pointer;
 		transition:
-			background 0.15s var(--kbc-ease),
-			color 0.15s var(--kbc-ease);
+			background 0.15s var(--ease),
+			color 0.15s var(--ease);
 	}
 	.kbc-scs__btn[aria-pressed='true'] {
-		background: var(--kbc-accent);
-		color: #fff;
+		background: var(--text);
+		color: var(--bg-0);
 	}
 	.kbc-scs__btn:focus-visible {
-		outline: 2px solid var(--kbc-accent);
+		outline: 2px solid var(--text);
 		outline-offset: 2px;
 	}
 
@@ -160,13 +160,13 @@ const keys = (value: string) => value.trim().split(/\s+/);
 		font-size: 0.9rem;
 	}
 	.kbc-scs__table tr + tr {
-		border-top: 1px solid var(--kbc-line);
+		border-top: 1px solid var(--line);
 	}
 	.kbc-scs__table th {
 		padding: 0.6rem 1rem;
 		text-align: start;
 		font-weight: 500;
-		color: var(--kbc-text);
+		color: var(--text);
 	}
 	.kbc-scs__table td {
 		padding: 0.6rem 1rem;
@@ -175,7 +175,7 @@ const keys = (value: string) => value.trim().split(/\s+/);
 	}
 
 	.kbc-sc__plus {
-		color: var(--kbc-text-dim);
+		color: var(--text-dim);
 		font-size: 0.78em;
 		margin-inline: 0.12rem;
 	}

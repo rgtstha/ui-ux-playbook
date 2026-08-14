@@ -1,0 +1,69 @@
+---
+// ScaleRuler.astro - Open Top Scale Axis & Measurement Line (No Box)
+---
+
+<div class="ux-open-ruler" aria-hidden="true">
+  <div class="ux-ruler-axis">
+    <div class="ux-ruler-point major"><span>0px</span></div>
+    <div class="ux-ruler-point"></div>
+    <div class="ux-ruler-point major"><span>256px</span></div>
+    <div class="ux-ruler-point"></div>
+    <div class="ux-ruler-point major"><span>512px</span></div>
+    <div class="ux-ruler-point"></div>
+    <div class="ux-ruler-point major"><span>768px</span></div>
+    <div class="ux-ruler-point"></div>
+    <div class="ux-ruler-point major"><span>1024px</span></div>
+    <div class="ux-ruler-point"></div>
+    <div class="ux-ruler-point major"><span>1280px</span></div>
+  </div>
+  <div class="ux-axis-label">← 1280px DESIGN CANVAS SCALE →</div>
+</div>
+
+<style>
+  .ux-open-ruler {
+    width: 100%;
+    margin-bottom: 3rem;
+    user-select: none;
+  }
+
+  .ux-ruler-axis {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 18px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    font-family: var(--sl-font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+  }
+
+  .ux-ruler-point {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ux-ruler-point::before {
+    content: '';
+    width: 1px;
+    height: 6px;
+    background: var(--line);
+  }
+
+  .ux-ruler-point.major::before {
+    height: 10px;
+    background: var(--text-dim);
+  }
+
+  .ux-axis-label {
+    text-align: center;
+    font-family: var(--sl-font-mono);
+    font-size: 0.64rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    margin-top: 0.4rem;
+    opacity: 0.6;
+  }
+</style>
