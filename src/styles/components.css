@@ -638,7 +638,7 @@ nav.sidebar {
 	line-height: 1.45 !important;
 	letter-spacing: -0.012em !important;
 	color: var(--text-dim) !important;
-	padding: 0.22rem 0 !important;
+	padding-block: 0.22rem !important;
 }
 
 .right-sidebar a:hover,
