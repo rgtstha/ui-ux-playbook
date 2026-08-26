@@ -254,7 +254,7 @@
     const liveToolLabel = document.getElementById('ux-live-tool');
     const liveScaleLabel = document.getElementById('ux-live-scale');
 
-    const toolNames = {
+    const toolNames: Record<string, string> = {
       select: 'SELECT (V)',
       scale: 'SCALE (K)',
       brush: 'PAINT BRUSH (B)',
@@ -268,7 +268,7 @@
         btn.classList.add('active');
         const toolKey = btn.getAttribute('data-tool');
 
-        if (liveToolLabel && toolNames[toolKey]) {
+        if (liveToolLabel && toolKey && toolNames[toolKey]) {
           liveToolLabel.textContent = toolNames[toolKey];
         }
 
