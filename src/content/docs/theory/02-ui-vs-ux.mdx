@@ -8,18 +8,36 @@ sidebar:
   order: 2
 ---
 
-G O A L S
+import { Aside } from '@astrojs/starlight/components';
+import { Mnemonic, Quiz } from '~/components/mdx';
 
-G → Goal
-O → Output
-A → Area of Focus
-L → Led By
-S → Skills
+UI and UX are always mentioned together, and they are easy to mix up in an
+exam. The simplest way to keep them apart:
 
-| GOALS      | UI                   | UX                      |
-| ---------- | -------------------- | ----------------------- |
-| **Goal**   | Attractive Interface | Satisfying Experience   |
-| **Output** | Screens, Components  | User Flows, Experiences |
-| **Area**   | Visual Design        | Usability               |
-| **Led By** | UI Designer          | UX Designer             |
-| **Skills** | Typography, Layout   | Research, Testing       |
+> **UI is what the user sees. UX is how the whole thing feels to use.**
+
+A screen can look beautiful (good UI) and still be frustrating to use (bad UX).
+It can also be plain-looking yet effortless. They are two different jobs, done
+by two different people, judged by two different standards.
+
+<Mnemonic
+	word="GOALS"
+	items={[
+		{ letter: 'G', term: 'Goal', ask: 'What is it trying to achieve?' },
+		{ letter: 'O', term: 'Output', ask: 'What does the designer actually produce?' },
+		{ letter: 'A', term: 'Area of focus', ask: 'Which part of the product does it care about?' },
+		{ letter: 'L', term: 'Led by', ask: 'Who does the work?' },
+		{ letter: 'S', term: 'Skills', ask: 'What must that person be good at?' },
+	]}
+/>
+
+## UI vs UX
+
+
+| GOALS                 | UI — User Interface                  | UX — User Experience                              |
+| --------------------- | ------------------------------------ | ------------------------------------------------- |
+| **G**  Goal          | An attractive, interactive interface | A smooth, satisfying experience                   |
+| **O**  Output        | Screens, buttons, icons, layouts     | User flows, journey maps, wireframes              |
+| **A**  Area of focus | Visual design — how it **looks**     | Usability — how it **works**                      |
+| **L**  Led by        | UI Designer                          | UX Designer                                       |
+| **S**  Skills        | Typography, colour, layout           | User research, usability testing, problem solving |

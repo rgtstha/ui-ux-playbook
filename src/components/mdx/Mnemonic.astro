@@ -1,0 +1,157 @@
+---
+/**
+ * Acronym / mnemonic explainer — one tile per letter.
+ *
+ *   <Mnemonic word="GOALS" items={[
+ *     { letter: 'G', term: 'Goal',   ask: 'What is it trying to achieve?' },
+ *     { letter: 'O', term: 'Output', ask: 'What does the designer actually produce?' },
+ *   ]} />
+ *
+ * `ask` is the question that letter answers. A mnemonic sticks far better when
+ * each letter is tied to a question rather than a bare noun, so pass it whenever
+ * you can. If `term` starts with `letter`, that first character is underlined
+ * so the letter → word link is visible at a glance.
+ */
+interface Item {
+	letter: string;
+	term: string;
+	ask?: string;
+}
+
+interface Props {
+	word: string;
+	items: Item[];
+	title?: string;
+}
+
+const { word, items, title = 'How to remember it' } = Astro.props;
+
+/** Split "Goal" into ["G", "oal"] when the term begins with its letter. */
+const split = (item: Item): [string | null, string] => {
+	const n = item.letter.length;
+	return item.term.slice(0, n).toLowerCase() === item.letter.toLowerCase()
+		? [item.term.slice(0, n), item.term.slice(n)]
+		: [null, item.term];
+};
+---
+
+<div class="kbc-mn">
+	<header class="kbc-mn__head">
+		<p class="kbc-mn__title">{title}</p>
+		<p class="kbc-mn__word">{word}</p>
+	</header>
+
+	<ol class="kbc-mn__list">
+		{
+			items.map((item) => {
+				const [hit, rest] = split(item);
+				return (
+					<li class="kbc-mn__item">
+						<span class="kbc-mn__letter" aria-hidden="true">
+							{item.letter}
+						</span>
+						<span class="kbc-mn__term">
+							{hit ? (
+								<>
+									<b>{hit}</b>
+									{rest}
+								</>
+							) : (
+								rest
+							)}
+						</span>
+						{item.ask && <span class="kbc-mn__ask">{item.ask}</span>}
+					</li>
+				);
+			})
+		}
+	</ol>
+</div>
+
+<style>
+	.kbc-mn {
+		margin: 2.2rem 0;
+		padding: 1.35rem 1.4rem 1.4rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--bg-1);
+	}
+
+	.kbc-mn__head {
+		display: flex;
+		gap: 0.75rem;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 1rem;
+	}
+	.kbc-mn__title {
+		margin: 0;
+		font-size: 1.05rem;
+		font-weight: 700;
+		color: var(--text);
+	}
+	.kbc-mn__word {
+		margin: 0;
+		font-family: var(--sl-font-mono);
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--text-dim);
+	}
+
+	.kbc-mn__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.kbc-mn__item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin: 0;
+		padding: 0.95rem 1rem 1rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--bg-0);
+		line-height: 1.4;
+		transition:
+			border-color 0.15s var(--ease),
+			transform 0.15s var(--ease);
+	}
+	.kbc-mn__item:hover {
+		border-color: var(--text-dim);
+		transform: translateY(-2px);
+	}
+
+	.kbc-mn__letter {
+		font-size: 2rem;
+		font-weight: 800;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		color: var(--text);
+	}
+
+	.kbc-mn__term {
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--text);
+	}
+	.kbc-mn__term b {
+		font-weight: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: var(--accent);
+		text-underline-offset: 0.2em;
+	}
+
+	.kbc-mn__ask {
+		font-size: 0.84rem;
+		line-height: 1.45;
+		color: var(--text-dim);
+	}
+</style>
