@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightImageZoom from 'starlight-image-zoom';
 import { remarkLockContent } from './src/plugins/remark-lock-content.mjs';
+import { rehypeTableWrap } from './src/plugins/rehype-table-wrap.mjs';
 
 /**
  * Custom domain, no trailing slash. Must match `public/CNAME` exactly and the
@@ -89,5 +90,8 @@ export default defineConfig({
 		// Layer 1 of the lock: strips locked page bodies before anything renders.
 		// @astrojs/mdx inherits this config, so it covers .md and .mdx alike.
 		remarkPlugins: [remarkLockContent],
+		// Wraps Markdown tables in <div class="kbc-table"> so they can fill their
+		// frame and still scroll sideways on narrow screens. See the plugin file.
+		rehypePlugins: [rehypeTableWrap],
 	},
 });

@@ -177,37 +177,75 @@
 	box-shadow: none !important;
 }
 
-.sl-markdown-content table {
-	width: 100%;
-	border-collapse: collapse;
+/* Tables ------------------------------------------------------------------
+ * src/plugins/rehype-table-wrap.mjs wraps every Markdown <table> in
+ * <div class="kbc-table">. The wrapper owns the frame, the rounded corners and
+ * the sideways scroll; the table itself goes back to `display: table` so it
+ * fills the frame. (Starlight sets `display: block` on <table> for scrolling,
+ * which left the cells hugging their content inside a full-width border.) */
+.sl-markdown-content .kbc-table {
+	margin: 2.25rem 0;
 	border: 1px solid var(--line);
-	border-radius: var(--radius);
-	overflow: hidden;
-	margin: 2.5rem 0;
-	font-size: 0.94rem;
+	border-radius: var(--radius-lg);
+	background: var(--bg-0);
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
 }
 
-.sl-markdown-content th {
+.sl-markdown-content table {
+	display: table;
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	border-spacing: 0;
+	font-size: 0.94rem;
+	line-height: 1.55;
+}
+
+.sl-markdown-content :is(th, td) {
+	padding: 0.85rem 1.25rem;
+	text-align: start;
+	vertical-align: top;
+	color: var(--text);
+}
+
+/* Honour `|:---:|` / `|---:|` column alignment — `text-align` above would
+ * otherwise beat the presentational `align` attribute the Markdown emits. */
+.sl-markdown-content :is(th, td)[align='center'] {
+	text-align: center;
+}
+.sl-markdown-content :is(th, td)[align='right'] {
+	text-align: end;
+}
+
+.sl-markdown-content thead th {
 	background: var(--bg-1);
 	border-bottom: 1px solid var(--line);
 	font-family: var(--sl-font-mono);
-	font-size: 0.78rem;
+	font-size: 0.76rem;
 	font-weight: 700;
 	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	padding: 0.8rem 1.1rem;
-	color: var(--text);
-	text-align: left;
+	letter-spacing: 0.06em;
+	color: var(--text-dim);
+	white-space: nowrap;
 }
 
-.sl-markdown-content td {
-	border-bottom: 1px solid var(--line);
-	padding: 0.8rem 1.1rem;
-	color: var(--text);
+/* Header-less tables (a `| | |` first row) — drop the empty grey strip. */
+.sl-markdown-content thead tr:not(:has(th:not(:empty))) {
+	display: none;
 }
 
-.sl-markdown-content tr:last-child td {
-	border-bottom: 0;
+.sl-markdown-content tbody tr + tr {
+	border-top: 1px solid var(--line);
+}
+
+.sl-markdown-content tbody tr:hover {
+	background: var(--bg-1);
+}
+
+/* Cells that contain block content (HTML/MDX tables) — no trailing gap. */
+.sl-markdown-content :is(th, td) > :is(p, ul, ol):last-child {
+	margin-bottom: 0;
 }
 
 /* Blockquotes ------------------------------------------------------------- */
