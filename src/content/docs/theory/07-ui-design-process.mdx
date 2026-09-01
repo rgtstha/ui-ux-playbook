@@ -266,6 +266,18 @@ Developer Handoff improves communication between designers and developers and he
 	Understand UX → Visual Research → Design System → Visual Design → Interactive Design → High-Fidelity Prototype → UI Review and Refinement → Developer Handoff
 </Aside>
 
+```mermaid
+flowchart TD
+    A["1. Understand UX"] --> B["2. Visual Research"]
+    B --> C["3. Design System"]
+    C --> D["4. Visual Design"]
+    D --> E["5. Interactive Design"]
+    E --> F["6. High-Fidelity Prototype"]
+    F --> G["7. UI Review & Refinement"]
+    G -->|Adjustments Needed| D
+    G -->|Approved| H["8. Developer Handoff"]
+```
+
 ---
 
 ## Advantages of the UI Design Process

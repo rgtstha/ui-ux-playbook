@@ -25,6 +25,18 @@ The core phases of the UX design process are:
 5. **Test (Validate)** 👉 test the flow
 6. **Handoff & Iterate** 👉 if it works, hand over to the UI designer; otherwise iterate
 
+```mermaid
+flowchart TD
+    A["1. Research (Empathize)"] --> B["2. Define"]
+    B --> C["3. Ideate"]
+    C --> D["4. Design & Prototype"]
+    D --> E["5. Test (Validate)"]
+    E -->|Issues Found| C
+    E -->|Approved| F["6. Implement & Iterate"]
+    F -.->|Continuous Feedback| A
+```
+
+
 
 
 ## 1. Research (Empathize)
