@@ -1,0 +1,29 @@
+---
+title: Unit 4 · UI Components (Slides)
+description: Slide deck presentation for Unit 4 — UI Components (System menus, formatting, window anatomy, controls, and meaningful graphics).
+sidebar:
+  order: 4
+  label: Unit 4 · UI Components
+---
+
+import PDFViewer from '~/components/PDFViewer.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<PDFViewer
+  src="/slides/unit-4-ui-components.pdf"
+  title="Unit 4 · UI Components"
+  slidesCount={47}
+  downloadName="Unit-4-UI-Components-Slides.pdf"
+  height="calc(100vh - 210px)"
+/>
+
+<CardGrid>
+  <Card title="Unit Overview" icon="document">
+    Covers system menus (§4.1), menu formatting (§4.2), 6 menu types (§4.3), window presentation styles (§4.4), window types (§4.5), screen-based controls (§4.6), operable controls (§4.7), control selection matrix (§4.8), and graphics & icon design (§4.9).
+  </Card>
+  <Card title="Quick Download" icon="download">
+    Download the complete 47-slide PDF presentation for offline study and exam preparation.
+    
+    [**Download PDF (1.3 MB) →**](/slides/unit-4-ui-components.pdf)
+  </Card>
+</CardGrid>

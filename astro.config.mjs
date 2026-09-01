@@ -54,6 +54,11 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'theory' } }],
 				},
 				{
+					label: 'Slides',
+					collapsed: false,
+					items: [{ autogenerate: { directory: 'slides' } }],
+				},
+				{
 					label: 'Figma Tutorials',
 					collapsed: false,
 					items: [

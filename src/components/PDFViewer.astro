@@ -1,0 +1,248 @@
+---
+interface Props {
+	src: string;
+	title?: string;
+	slidesCount?: number;
+	downloadName?: string;
+	height?: string;
+}
+
+const {
+	src,
+	title = 'Slide Deck Presentation',
+	slidesCount,
+	downloadName = 'presentation.pdf',
+	height = 'calc(100vh - 220px)',
+} = Astro.props;
+---
+
+<div class="kbc-pdf-container" data-pdf-viewer>
+	<div class="kbc-pdf-header">
+		<div class="kbc-pdf-info">
+			<span class="kbc-pdf-badge">PDF SLIDES</span>
+			{slidesCount && <span class="kbc-pdf-meta">{slidesCount} Slides</span>}
+			<span class="kbc-pdf-title">{title}</span>
+		</div>
+		<div class="kbc-pdf-actions">
+			<a href={src} target="_blank" rel="noopener noreferrer" class="kbc-pdf-btn" title="Open in new tab">
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+					<polyline points="15 3 21 3 21 9"></polyline>
+					<line x1="10" y1="14" x2="21" y2="3"></line>
+				</svg>
+				<span>Open Full</span>
+			</a>
+			<a href={src} download={downloadName} class="kbc-pdf-btn primary" title="Download PDF presentation">
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+					<polyline points="7 10 12 15 17 10"></polyline>
+					<line x1="12" y1="15" x2="12" y2="3"></line>
+				</svg>
+				<span>Download PDF</span>
+			</a>
+			<button type="button" class="kbc-pdf-btn icon-only" data-fullscreen-btn title="Toggle Fullscreen">
+				<svg class="fullscreen-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+					<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div class="kbc-pdf-frame-wrapper" style={`--pdf-height: ${height};`}>
+		<iframe
+			src={`${src}#toolbar=1&navpanes=0&view=FitH`}
+			class="kbc-pdf-iframe"
+			title={title}
+			loading="lazy"
+		>
+			<p class="kbc-pdf-fallback">
+				Your browser does not support inline PDF viewing.
+				<a href={src} download={downloadName}>Click here to download the PDF</a>.
+			</p>
+		</iframe>
+	</div>
+</div>
+
+<script>
+	function setupPdfViewers() {
+		const viewers = document.querySelectorAll('[data-pdf-viewer]');
+		viewers.forEach((viewer) => {
+			const fsBtn = viewer.querySelector('[data-fullscreen-btn]');
+			if (!fsBtn) return;
+
+			fsBtn.addEventListener('click', () => {
+				if (!document.fullscreenElement) {
+					viewer.requestFullscreen().catch((err) => {
+						console.error(`Error enabling fullscreen: ${err.message}`);
+					});
+				} else {
+					document.exitFullscreen();
+				}
+			});
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', setupPdfViewers);
+	} else {
+		setupPdfViewers();
+	}
+	document.addEventListener('astro:page-load', setupPdfViewers);
+</script>
+
+<style>
+	.kbc-pdf-container {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		margin: 1.5rem 0 2.5rem 0;
+		background: var(--bg-1, #12151c);
+		border: 1px solid var(--line, #272d3b);
+		border-radius: var(--radius-lg, 12px);
+		overflow: hidden;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+		transition: border-color 0.2s ease;
+	}
+
+	.kbc-pdf-container:fullscreen {
+		margin: 0;
+		border-radius: 0;
+		width: 100vw;
+		height: 100vh;
+		background: #000;
+	}
+
+	.kbc-pdf-container:fullscreen .kbc-pdf-frame-wrapper {
+		height: calc(100vh - 54px);
+		max-height: none;
+	}
+
+	.kbc-pdf-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.75rem 1.25rem;
+		background: var(--bg-2, #181c25);
+		border-bottom: 1px solid var(--line, #272d3b);
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.kbc-pdf-info {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		min-width: 0;
+	}
+
+	.kbc-pdf-badge {
+		font-family: var(--sl-font-mono, ui-monospace, monospace);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		background: var(--text, #fff);
+		color: var(--bg-0, #0c0e14);
+		padding: 0.18rem 0.5rem;
+		border-radius: 4px;
+		flex-shrink: 0;
+	}
+
+	.kbc-pdf-meta {
+		font-family: var(--sl-font-mono, ui-monospace, monospace);
+		font-size: 0.75rem;
+		color: var(--text-dim, #94a3b8);
+		background: var(--bg-3, #222834);
+		padding: 0.18rem 0.5rem;
+		border-radius: 4px;
+		border: 1px solid var(--line, #272d3b);
+		flex-shrink: 0;
+	}
+
+	.kbc-pdf-title {
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--text, #fff);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.kbc-pdf-actions {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		flex-shrink: 0;
+	}
+
+	.kbc-pdf-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.4rem 0.8rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--text, #fff);
+		background: var(--bg-3, #222834);
+		border: 1px solid var(--line, #272d3b);
+		border-radius: 6px;
+		text-decoration: none !important;
+		cursor: pointer;
+		transition: all 0.15s ease;
+	}
+
+	.kbc-pdf-btn:hover {
+		background: var(--bg-4, #2c3444);
+		border-color: var(--text-dim, #94a3b8);
+		transform: translateY(-1px);
+	}
+
+	.kbc-pdf-btn.primary {
+		background: var(--text, #fff);
+		color: var(--bg-0, #0c0e14) !important;
+		border-color: var(--text, #fff);
+	}
+
+	.kbc-pdf-btn.primary:hover {
+		opacity: 0.9;
+	}
+
+	.kbc-pdf-btn.icon-only {
+		padding: 0.4rem 0.55rem;
+	}
+
+	.kbc-pdf-frame-wrapper {
+		width: 100%;
+		height: var(--pdf-height, 800px);
+		min-height: 550px;
+		background: #1e222d;
+		position: relative;
+	}
+
+	.kbc-pdf-iframe {
+		width: 100%;
+		height: 100%;
+		border: none;
+		display: block;
+	}
+
+	.kbc-pdf-fallback {
+		padding: 2rem;
+		text-align: center;
+		color: var(--text-dim, #94a3b8);
+	}
+
+	@media (max-width: 640px) {
+		.kbc-pdf-header {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.kbc-pdf-actions {
+			width: 100%;
+			justify-content: flex-start;
+		}
+		.kbc-pdf-frame-wrapper {
+			height: 70vh;
+			min-height: 400px;
+		}
+	}
+</style>
