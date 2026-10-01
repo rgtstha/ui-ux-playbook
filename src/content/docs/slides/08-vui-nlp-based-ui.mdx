@@ -1,0 +1,40 @@
+---
+title: Unit 8 · VUI and NLP Based UI (Slides)
+description: Teaching slide deck for Unit 8 — Voice User Interfaces (VUI), conversational UI, game UI paradigms, speech recognition, and wearable device ergonomics.
+sidebar:
+  order: 8
+  label: Unit 8 · VUI & NLP Based UI
+---
+
+import PDFViewer from '~/components/PDFViewer.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<PDFViewer
+  src="/slides/unit-8-vui-nlp-based-ui.pdf"
+  title="Unit 8 · Advanced Techniques: VUI and NLP Based UI"
+  slidesCount={32}
+  downloadName="Unit-8-VUI-and-NLP-Based-UI-Slides.pdf"
+  height="calc(100vh - 210px)"
+/>
+
+## Syllabus Coverage
+
+| § | Topic | Slides | Core Concepts Covered |
+|---|---|---|---|
+| **Roadmap** | **How interfaces evolved** | 1–3 | Evolution from CLI (typing commands) $\rightarrow$ GUI (clicking pixels) $\rightarrow$ Natural UI (speaking conversational intent) |
+| **8.1** | **Command & control vs Conversational UI** | 4–8 | Strict syntax vs everyday speech, and multimodal UIs (voice + visual screen) |
+| **8.2** | **Personas, avatars & video game UIs** | 9–14 | Voice personas, Uncanny Valley, and 4 Game UI types (Diegetic, Non-diegetic, Spatial, Meta) |
+| **8.3** | **Speech recognition & dialog management** | 15–20 | 5-step speech pipeline, noise & accents, slot-filling, and error repair rules |
+| **8.4** | **Designing for wearable devices** | 21–26 | The 5-second rule, fat-finger problem, crown dials, haptics vibration language, and watch complications |
+| **Review** | **Exam prep & summary** | 27–32 | Screen vs Voice vs Watch comparison table, 5 Golden Do's & Don'ts, and TU question bank |
+
+<CardGrid>
+  <Card title="Unit Overview" icon="document">
+    Covers natural user interfaces (NUI), voice assistants, conversational design pipelines, gaming interface taxonomy, and smartwatch UI ergonomics.
+  </Card>
+  <Card title="Quick Download" icon="download">
+    Download the complete 32-slide PDF presentation for offline study and exam preparation.
+    
+    [**Download PDF (2.8 MB) →**](/slides/unit-8-vui-nlp-based-ui.pdf)
+  </Card>
+</CardGrid>

@@ -1,0 +1,29 @@
+---
+title: Unit 5.3 · Screen Sizes, Responsive & Interactive Elements (Slides)
+description: Device spectrum, viewport ergonomics, Steven Hoober thumb zones, fluid typography, touch targets, and the 6 UI interactive states.
+sidebar:
+  order: 5
+  label: 5.3 Screen Size & Responsive
+---
+
+import PDFViewer from '~/components/PDFViewer.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<PDFViewer
+  src="/slides/unit-5-3-responsive-design.pdf"
+  title="Unit 5.3 · Screen Sizes, Responsive & Interactive Elements"
+  slidesCount={16}
+  downloadName="Unit-5-3-Responsive-Design-Slides.pdf"
+  height="calc(100vh - 210px)"
+/>
+
+<CardGrid>
+  <Card title="Module Topics" icon="laptop">
+    Covers physical vs CSS pixels (DPR), viewport meta configuration, Steven Hoober thumb zone reachability ergonomics, Ethan Marcotte's 3 RWD pillars, mobile-first breakpoints, 48×48px touch targets, and the 6 UI interactive states.
+  </Card>
+  <Card title="Quick Download" icon="download">
+    Download the complete PDF presentation for offline study and exam preparation.
+    
+    [**Download PDF (2.6 MB) →**](/slides/unit-5-3-responsive-design.pdf)
+  </Card>
+</CardGrid>

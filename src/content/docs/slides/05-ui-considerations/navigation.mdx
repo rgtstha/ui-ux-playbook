@@ -1,0 +1,29 @@
+---
+title: Unit 5.3b · Navigation Design (Slides)
+description: Master the 4 foundational navigation patterns in UI/UX — Global navigation, Utility navigation, Associative navigation, and Inline navigation.
+sidebar:
+  order: 6
+  label: 5.3b Navigation Design
+---
+
+import PDFViewer from '~/components/PDFViewer.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<PDFViewer
+  src="/slides/unit-5-3b-navigation.pdf"
+  title="Unit 5.3b · Navigation Design Principles"
+  slidesCount={8}
+  downloadName="Unit-5-3b-Navigation-Design-Slides.pdf"
+  height="calc(100vh - 210px)"
+/>
+
+<CardGrid>
+  <Card title="Module Topics" icon="external">
+    Covers wayfinding principles (Where am I?, Where can I go?, How do I get back?), Global navigation (header/bottom bars), Utility navigation (search, settings, help), Associative navigation (breadcrumbs, related items), and Inline navigation (contextual links).
+  </Card>
+  <Card title="Quick Download" icon="download">
+    Download the complete PDF presentation for offline study and exam preparation.
+    
+    [**Download PDF (2.6 MB) →**](/slides/unit-5-3b-navigation.pdf)
+  </Card>
+</CardGrid>

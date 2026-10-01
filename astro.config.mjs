@@ -56,7 +56,17 @@ export default defineConfig({
 				{
 					label: 'Slides',
 					collapsed: false,
-					items: [{ autogenerate: { directory: 'slides' } }],
+					items: [
+						{ slug: 'slides/04-ui-components' },
+						{
+							label: 'Unit 5 · UI Considerations',
+							collapsed: false,
+							items: [{ autogenerate: { directory: 'slides/05-ui-considerations' } }],
+						},
+						{ slug: 'slides/06-wireframing-prototyping' },
+						{ slug: 'slides/07-design-evaluations' },
+						{ slug: 'slides/08-vui-nlp-based-ui' },
+					],
 				},
 				{
 					label: 'Figma Tutorials',

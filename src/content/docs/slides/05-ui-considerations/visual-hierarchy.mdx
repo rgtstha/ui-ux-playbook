@@ -1,0 +1,29 @@
+---
+title: Unit 5.2 · Visual Hierarchy Principles (Slides)
+description: The 7 core principles of visual perception in UI/UX — Alignment, Color, Contrast, Proximity, Size, Texture, and Time.
+sidebar:
+  order: 3
+  label: 5.2 Visual Hierarchy
+---
+
+import PDFViewer from '~/components/PDFViewer.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<PDFViewer
+  src="/slides/unit-5-2-visual-hierarchy.pdf"
+  title="Unit 5.2 · Visual Hierarchy Principles"
+  slidesCount={21}
+  downloadName="Unit-5-2-Visual-Hierarchy-Slides.pdf"
+  height="calc(100vh - 210px)"
+/>
+
+<CardGrid>
+  <Card title="Module Topics" icon="bars">
+    Covers the 7 visual hierarchy principles: 8pt spatial grid alignment, LTR scanning, 60-30-10 color balance rule, Squint test for contrast, Gestalt proximity, size scaling, texture/elevation layers, and motion choreography.
+  </Card>
+  <Card title="Quick Download" icon="download">
+    Download the complete PDF presentation for offline study and exam preparation.
+    
+    [**Download PDF (2.8 MB) →**](/slides/unit-5-2-visual-hierarchy.pdf)
+  </Card>
+</CardGrid>

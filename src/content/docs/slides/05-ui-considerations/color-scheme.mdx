@@ -1,0 +1,29 @@
+---
+title: Unit 5.1 · Color in UI Design (Slides)
+description: The practical HSB color framework — why color wheels fail, real-world shadow physics, 9-level scales, tinted grays, and WCAG contrast.
+sidebar:
+  order: 2
+  label: 5.1 Color Scheme
+---
+
+import PDFViewer from '~/components/PDFViewer.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<PDFViewer
+  src="/slides/unit-5-1-color-scheme.pdf"
+  title="Unit 5.1 · Color in UI Design"
+  slidesCount={24}
+  downloadName="Unit-5-1-Color-Scheme-Slides.pdf"
+  height="calc(100vh - 210px)"
+/>
+
+<CardGrid>
+  <Card title="Module Topics" icon="pencil">
+    Covers HSB vs RGB/Hex, why traditional color wheels fail, natural lightness curve across 360° hue, realistic shadow physics (lowering brightness & increasing saturation), 9-level color scale construction, tinted grays, and WCAG 2.2 accessibility ratios.
+  </Card>
+  <Card title="Quick Download" icon="download">
+    Download the complete PDF presentation for offline study and exam preparation.
+    
+    [**Download PDF (3.5 MB) →**](/slides/unit-5-1-color-scheme.pdf)
+  </Card>
+</CardGrid>
