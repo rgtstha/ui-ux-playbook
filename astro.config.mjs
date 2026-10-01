@@ -86,6 +86,16 @@ export default defineConfig({
 						},
 					],
 				},
+				{
+					label: 'Important Questions',
+					collapsed: false,
+					items: [
+						{ label: 'Question Bank (Sections A, B, C)', slug: 'questions/important-questions' },
+						{ label: 'Model Question Set A', slug: 'questions/model-set-a' },
+						{ label: 'Model Question Set B', slug: 'questions/model-set-b' },
+						{ label: 'Model Question Set C (Practice)', slug: 'questions/model-set-c' },
+					],
+				},
 				// {
 				// 	label: 'Assignments',
 				// 	collapsed: true,

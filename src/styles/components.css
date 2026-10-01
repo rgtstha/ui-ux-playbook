@@ -77,26 +77,147 @@
 	opacity: 0.7;
 }
 
-/* --- Cards & LinkCards --------------------------------------------------- */
-.card,
-.link-card {
-	background: var(--bg-1);
-	border: 1px solid var(--line);
-	border-radius: var(--radius-lg);
+/* --- Cards & LinkCards (Minimal & Compact) -------------------------------- */
+.card-grid {
+	display: grid !important;
+	grid-template-columns: 100% !important;
+	gap: 0.65rem !important;
+	margin: 1rem 0 !important;
+}
+
+@media (min-width: 38rem) {
+	.card-grid {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)) !important;
+		gap: 0.65rem !important;
+	}
+}
+
+.card {
+	background: var(--bg-1) !important;
+	border: 1px solid var(--line) !important;
+	border-radius: var(--radius) !important;
+	padding: 0.75rem 0.95rem !important;
 	box-shadow: none !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 0.3rem !important;
 	transition:
 		border-color 0.18s var(--ease),
-		transform 0.18s var(--ease);
+		background 0.18s var(--ease),
+		transform 0.18s var(--ease) !important;
 }
-.card:hover,
+
+.card:hover {
+	border-color: var(--text-dim) !important;
+	background: var(--bg-2) !important;
+	transform: translateY(-1px) !important;
+}
+
+/* Minimal icon without bulky colored border boxes */
+.card .icon {
+	border: none !important;
+	background: transparent !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	color: var(--text-dim) !important;
+	width: 1.05rem !important;
+	height: 1.05rem !important;
+	flex-shrink: 0;
+	transition: color 0.18s var(--ease);
+}
+
+.card:hover .icon {
+	color: var(--accent) !important;
+}
+
+.card .title {
+	font-weight: 600 !important;
+	font-size: 0.88rem !important;
+	color: var(--text) !important;
+	line-height: 1.3 !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 0.45rem !important;
+	margin: 0 !important;
+}
+
+.card .body {
+	margin: 0 !important;
+	font-size: 0.8rem !important;
+	line-height: 1.45 !important;
+	color: var(--text-dim) !important;
+}
+
+.card .body p {
+	margin: 0 !important;
+}
+
+.card .body strong {
+	color: var(--text) !important;
+	font-weight: 600;
+}
+
+/* --- Navigation Cards (LinkCards) Minimal Styling ------------------------ */
+.sl-link-card,
+.link-card {
+	background: var(--bg-1) !important;
+	border: 1px solid var(--line) !important;
+	border-radius: var(--radius) !important;
+	padding: 0.7rem 0.95rem !important;
+	box-shadow: none !important;
+	display: grid !important;
+	grid-template-columns: 1fr auto !important;
+	align-items: center !important;
+	gap: 0.75rem !important;
+	text-decoration: none !important;
+	transition:
+		border-color 0.18s var(--ease),
+		background 0.18s var(--ease),
+		transform 0.18s var(--ease) !important;
+}
+
+.sl-link-card:hover,
 .link-card:hover {
-	border-color: var(--text-dim);
-	background: var(--bg-2);
-	transform: translateY(-2px);
+	border-color: var(--text-dim) !important;
+	background: var(--bg-2) !important;
+	transform: translateY(-1px) !important;
 }
-.card .icon,
+
+.sl-link-card .stack {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 0.15rem !important;
+}
+
+.sl-link-card .title,
+.link-card .title {
+	font-size: 0.88rem !important;
+	font-weight: 600 !important;
+	color: var(--text) !important;
+	line-height: 1.3 !important;
+	margin: 0 !important;
+}
+
+.sl-link-card .description,
+.link-card .description {
+	font-size: 0.78rem !important;
+	color: var(--text-dim) !important;
+	line-height: 1.4 !important;
+	margin: 0 !important;
+}
+
+.sl-link-card .icon,
 .link-card .icon {
-	color: var(--text);
+	color: var(--text-dim) !important;
+	width: 0.95rem !important;
+	height: 0.95rem !important;
+	transition: transform 0.18s var(--ease), color 0.18s var(--ease) !important;
+}
+
+.sl-link-card:hover .icon,
+.link-card:hover .icon {
+	color: var(--accent) !important;
+	transform: translateX(2px) !important;
 }
 
 /* --- Global Prose & Documentation Typography Polish ----------------------- */
